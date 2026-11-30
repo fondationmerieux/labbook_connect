@@ -21,8 +21,11 @@
         </encoder>
     </appender>
 
+    <!-- Jetty talks about its thread pool every few seconds, which drowns the log -->
+    <logger name="org.eclipse.jetty" level="info"/>
+
     <!-- Root logger (logs both to console and file) -->
-    <root level="info">
+    <root level="debug">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="FILE"/>
     </root>

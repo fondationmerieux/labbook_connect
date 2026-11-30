@@ -13,6 +13,8 @@
 * [Requested analysis](StructureDefinition-labbook-analysis-request.md)
 * [LabBook patient](StructureDefinition-labbook-patient.md)
 * [Record request](StructureDefinition-labbook-record-task.md)
+* [Report of an analysis](StructureDefinition-labbook-report.md)
+* [Result](StructureDefinition-labbook-result.md)
 
 ### ImplementationGuides
 
@@ -21,4 +23,6 @@
 ### Examples
 
 * [RecordRequestExample (Bundle)](Bundle-RecordRequestExample.md)
+* [312-675 (DiagnosticReport)](DiagnosticReport-312-675.md)
+* [LabBookResultExample (Observation)](Observation-LabBookResultExample.md)
 * [LabBookPatientExample (Patient)](Patient-LabBookPatientExample.md)

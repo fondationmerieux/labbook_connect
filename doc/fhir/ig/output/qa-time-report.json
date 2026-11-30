@@ -1,42 +1,47 @@
 {
-  "date" : "Mon, 09 Nov, 2026 08:36:26 +0000",
+  "date" : "Thu, 26 Nov, 2026 13:37:21 +0000",
   "doco" : "For each file: start is seconds after start activity occurred. Length = milliseconds activity took",
   "files" : [{
     "name" : "/fsh-generated/resources/ImplementationGuide-labbook.connect.ig.json",
-    "size" : 2805,
+    "size" : 4238,
     "processes" : [{
       "activity" : "load",
-      "start" : 17,
+      "start" : 14,
       "length" : 5
     },
     {
       "activity" : "checkR4R4B",
-      "start" : 21,
-      "length" : 3
+      "start" : 18,
+      "length" : 6
     },
     {
       "activity" : "generateNarratives",
-      "start" : 21,
-      "length" : 32
+      "start" : 18,
+      "length" : 33
     },
     {
       "activity" : "validate",
-      "start" : 22,
-      "length" : 1657
+      "start" : 19,
+      "length" : 2023
     },
     {
       "activity" : "generate1",
-      "start" : 25,
-      "length" : 47
+      "start" : 22,
+      "length" : 52
     },
     {
       "activity" : "generate2",
       "start" : 31,
-      "length" : 23
+      "length" : 26
+    },
+    {
+      "activity" : "generate2",
+      "start" : 32,
+      "length" : 1
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 36,
+      "start" : 37,
       "length" : 1
     }]
   },
@@ -45,43 +50,38 @@
     "size" : 2872,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 17,
-      "length" : 3
+      "start" : 14,
+      "length" : 2
     },
     {
       "activity" : "load",
-      "start" : 17,
+      "start" : 14,
       "length" : 13
     },
     {
-      "activity" : "load-configure",
-      "start" : 21,
-      "length" : 1
-    },
-    {
       "activity" : "checkR4R4B",
-      "start" : 21,
+      "start" : 18,
       "length" : 1
     },
     {
       "activity" : "generateNarratives",
-      "start" : 21,
-      "length" : 131
+      "start" : 18,
+      "length" : 142
     },
     {
       "activity" : "validate",
-      "start" : 24,
+      "start" : 21,
       "length" : 18
     },
     {
       "activity" : "generate1",
-      "start" : 25,
-      "length" : 30
+      "start" : 22,
+      "length" : 31
     },
     {
       "activity" : "generate2",
       "start" : 31,
-      "length" : 14
+      "length" : 11
     },
     {
       "activity" : "generateExampleZip",
@@ -90,22 +90,90 @@
     }]
   },
   {
-    "name" : "fsh-generated/resources/Patient-LabBookPatientExample.json",
-    "size" : 453,
+    "name" : "fsh-generated/resources/DiagnosticReport-312-675.json",
+    "size" : 618,
     "processes" : [{
+      "activity" : "loadResources",
+      "start" : 14,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 33
+    },
+    {
       "activity" : "validate",
-      "start" : 24,
-      "length" : 3
+      "start" : 21,
+      "length" : 9
     },
     {
       "activity" : "generate1",
-      "start" : 25,
-      "length" : 28
+      "start" : 22,
+      "length" : 26
     },
     {
       "activity" : "generate2",
       "start" : 31,
-      "length" : 4
+      "length" : 8
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Observation-LabBookResultExample.json",
+    "size" : 985,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 14,
+      "length" : 2
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 19,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 5
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 27
+    },
+    {
+      "activity" : "generate2",
+      "start" : 31,
+      "length" : 13
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Patient-LabBookPatientExample.json",
+    "size" : 453,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 14,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 19,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 23,
+      "length" : 29
+    },
+    {
+      "activity" : "generate2",
+      "start" : 31,
+      "length" : 3
     }]
   },
   {
@@ -113,58 +181,58 @@
     "size" : 2624,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 17,
-      "length" : 2
+      "start" : 14,
+      "length" : 1
     },
     {
       "activity" : "load",
-      "start" : 17,
+      "start" : 14,
       "length" : 4
     },
     {
       "activity" : "generateSnapshots",
-      "start" : 17,
-      "length" : 26
+      "start" : 14,
+      "length" : 24
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 18,
+      "length" : 1
     },
     {
       "activity" : "generateNarratives",
-      "start" : 21,
-      "length" : 33
+      "start" : 19,
+      "length" : 21
     },
     {
       "activity" : "validate",
-      "start" : 21,
-      "length" : 316
+      "start" : 19,
+      "length" : 281
     },
     {
       "activity" : "scanForUsageStats",
-      "start" : 24,
+      "start" : 21,
       "length" : 1
     },
     {
       "activity" : "generate1",
-      "start" : 25,
-      "length" : 126
+      "start" : 23,
+      "length" : 121
     },
     {
       "activity" : "generate2",
       "start" : 31,
-      "length" : 575
+      "length" : 615
     },
     {
       "activity" : "generate2",
       "start" : 32,
-      "length" : 455
+      "length" : 429
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 36,
+      "start" : 37,
       "length" : 4
-    },
-    {
-      "activity" : "scanExamplesForR5",
-      "start" : 42,
-      "length" : 1
     }]
   },
   {
@@ -172,112 +240,233 @@
     "size" : 3237,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 17,
+      "start" : 14,
       "length" : 1
     },
     {
       "activity" : "load",
-      "start" : 17,
-      "length" : 2
+      "start" : 14,
+      "length" : 3
     },
     {
       "activity" : "generateSnapshots",
-      "start" : 17,
-      "length" : 22
+      "start" : 14,
+      "length" : 25
     },
     {
       "activity" : "generateNarratives",
-      "start" : 21,
+      "start" : 19,
       "length" : 16
     },
     {
       "activity" : "validate",
-      "start" : 22,
-      "length" : 158
-    },
-    {
-      "activity" : "checkConformanceResources",
-      "start" : 24,
-      "length" : 1
+      "start" : 19,
+      "length" : 160
     },
     {
       "activity" : "scanForUsageStats",
-      "start" : 24,
+      "start" : 21,
       "length" : 1
     },
     {
       "activity" : "generate1",
-      "start" : 25,
-      "length" : 121
+      "start" : 23,
+      "length" : 124
     },
     {
       "activity" : "generate2",
       "start" : 31,
-      "length" : 176
+      "length" : 183
     },
     {
       "activity" : "generate2",
-      "start" : 32,
-      "length" : 252
+      "start" : 33,
+      "length" : 188
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 36,
+      "start" : 37,
       "length" : 5
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 43,
+      "length" : 1
     }]
   },
   {
     "name" : "fsh-generated/resources/StructureDefinition-labbook-record-task.json",
     "size" : 1788,
     "processes" : [{
+      "activity" : "loadResources",
+      "start" : 14,
+      "length" : 1
+    },
+    {
       "activity" : "load",
-      "start" : 17,
+      "start" : 14,
       "length" : 2
     },
     {
       "activity" : "generateSnapshots",
-      "start" : 17,
-      "length" : 18
+      "start" : 14,
+      "length" : 19
     },
     {
       "activity" : "generateNarratives",
-      "start" : 21,
-      "length" : 12
+      "start" : 19,
+      "length" : 10
     },
     {
       "activity" : "validate",
-      "start" : 22,
-      "length" : 123
+      "start" : 19,
+      "length" : 131
     },
     {
       "activity" : "generate1",
-      "start" : 25,
-      "length" : 100
+      "start" : 23,
+      "length" : 96
     },
     {
       "activity" : "generate2",
-      "start" : 32,
-      "length" : 179
+      "start" : 31,
+      "length" : 241
     },
     {
       "activity" : "generate2",
-      "start" : 32,
-      "length" : 223
+      "start" : 33,
+      "length" : 137
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 36,
-      "length" : 3
+      "start" : 37,
+      "length" : 4
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-labbook-report.json",
+    "size" : 3419,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 14,
+      "length" : 1
     },
     {
-      "activity" : "scanExamplesForR5",
-      "start" : 42,
+      "activity" : "load",
+      "start" : 14,
+      "length" : 2
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 14,
+      "length" : 19
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 19,
+      "length" : 13
+    },
+    {
+      "activity" : "validate",
+      "start" : 19,
+      "length" : 102
+    },
+    {
+      "activity" : "generate1",
+      "start" : 23,
+      "length" : 106
+    },
+    {
+      "activity" : "generate2",
+      "start" : 32,
+      "length" : 153
+    },
+    {
+      "activity" : "generate2",
+      "start" : 33,
+      "length" : 135
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 37,
+      "length" : 4
+    },
+    {
+      "activity" : "scanProfilesForR5",
+      "start" : 43,
       "length" : 1
     }]
   },
   {
+    "name" : "fsh-generated/resources/StructureDefinition-labbook-result.json",
+    "size" : 4413,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 14,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 14,
+      "length" : 3
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 14,
+      "length" : 29
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 19,
+      "length" : 17
+    },
+    {
+      "activity" : "validate",
+      "start" : 19,
+      "length" : 148
+    },
+    {
+      "activity" : "checkConformanceResources",
+      "start" : 21,
+      "length" : 1
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 21,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 23,
+      "length" : 147
+    },
+    {
+      "activity" : "generate2",
+      "start" : 32,
+      "length" : 319
+    },
+    {
+      "activity" : "generate2",
+      "start" : 33,
+      "length" : 190
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 37,
+      "length" : 8
+    }]
+  },
+  {
     "name" : "/fsh-generated/includes/menu.xml",
-    "size" : 1102,
+    "size" : 1102
+  },
+  {
+    "name" : "/fsh-generated/includes/fsh-link-references.md",
+    "size" : 534
+  },
+  {
+    "name" : "/input/pagecontent/exchange.md",
+    "size" : 5795,
     "processes" : [{
       "activity" : "generate2",
       "start" : 32,
@@ -285,16 +474,8 @@
     }]
   },
   {
-    "name" : "/fsh-generated/includes/fsh-link-references.md",
-    "size" : 317
-  },
-  {
-    "name" : "/input/pagecontent/exchange.md",
-    "size" : 2451
-  },
-  {
     "name" : "/input/pagecontent/index.md",
-    "size" : 869
+    "size" : 1102
   },
   {
     "name" : "/template/config",
@@ -306,6 +487,6 @@
   },
   {
     "name" : "/temp/pages/_includes/artifacts.xml",
-    "size" : 3634
+    "size" : 5349
   }]
 }

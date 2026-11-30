@@ -62,14 +62,17 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 
 	/** Patient provider, so that a report can answer its subject when asked to */
 	private final PatientResourceProvider patient;
+	private final Mapping                 mapping;
 
 	/**
 	 * @param client Client of the LabBook API.
 	 * @param patient Provider that reads a patient from LabBook.
 	 */
-	public DiagnosticReportResourceProvider(LabBookClient client, PatientResourceProvider patient) {
+	public DiagnosticReportResourceProvider(LabBookClient client, PatientResourceProvider patient,
+			Mapping mapping) {
 		this.client  = client;
 		this.patient = patient;
+		this.mapping = mapping;
 	}
 
 	@Override
@@ -244,8 +247,16 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 		report.setId(key.id());
 		report.setStatus(DiagnosticReport.DiagnosticReportStatus.FINAL);
 
-		report.setCode(concept(jsonField(analysis, "loinc"), jsonField(analysis, "ana_code"),
-				jsonField(analysis, "name"), SYSTEM_ANALYSIS_CODE));
+		String anaCode = jsonField(analysis, "ana_code");
+
+		/** The code of the calling system wins, the laboratory may hold another one or none */
+		String loinc = mapping.analysisCode(anaCode);
+
+		if (loinc.isEmpty()) {
+			loinc = jsonField(analysis, "loinc");
+		}
+
+		report.setCode(concept(loinc, anaCode, jsonField(analysis, "name"), SYSTEM_ANALYSIS_CODE));
 
 		if (!patientCode.isEmpty()) {
 			report.setSubject(new Reference("Patient/" + patientCode));
@@ -260,7 +271,7 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 		String issued = "";
 
 		for (JsonObject variable : variables.asJsonArray().getValuesAs(JsonObject.class)) {
-			Observation observation = toObservation(key, variable, patientCode);
+			Observation observation = toObservation(key, variable, patientCode, anaCode);
 
 			results.add(observation);
 			report.addResult(new Reference("Observation/" + observation.getIdElement().getIdPart()));
@@ -283,7 +294,8 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 	/**
 	 * Builds the result of one variable.
 	 */
-	private Observation toObservation(Key key, JsonObject variable, String patientCode) {
+	private Observation toObservation(Key key, JsonObject variable, String patientCode,
+			String analysisCode) {
 		Observation observation = new Observation();
 
 		observation.setId(jsonField(variable, "id_res"));
@@ -293,8 +305,16 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 			observation.setSubject(new Reference("Patient/" + patientCode));
 		}
 
-		observation.setCode(concept(jsonField(variable, "loinc"), jsonField(variable, "code_var"),
-				jsonField(variable, "label"), SYSTEM_VARIABLE_CODE));
+		String varCode = jsonField(variable, "code_var");
+
+		/** Same rule as the analysis, the code of the calling system wins */
+		String loinc = mapping.variableCode(analysisCode, varCode);
+
+		if (loinc.isEmpty()) {
+			loinc = jsonField(variable, "loinc");
+		}
+
+		observation.setCode(concept(loinc, varCode, jsonField(variable, "label"), SYSTEM_VARIABLE_CODE));
 
 		String value = jsonField(variable, "value");
 		String unit  = jsonField(variable, "unit");
@@ -303,15 +323,44 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 		if (value.matches("-?\\d+([.,]\\d+)?")) {
 			Quantity quantity = new Quantity();
 
-			quantity.setValue(new java.math.BigDecimal(value.replace(',', '.')));
+			/** The unit of the calling system may be another one, and it keeps its own whatever
+			 *  we send, so the value is brought into that unit here or it is read wrong there */
+			quantity.setValue(mapping.round(analysisCode, varCode,
+					mapping.convert(analysisCode, varCode,
+							new java.math.BigDecimal(value.replace(',', '.')))));
 
-			if (!unit.isEmpty()) {
+			String named = mapping.unit(analysisCode, varCode);
+
+			if (!named.isEmpty()) {
+				quantity.setUnit(named);
+			} else if (!unit.isEmpty()) {
 				quantity.setUnit(unit);
 			}
 
 			observation.setValue(quantity);
 		} else if (!value.isEmpty()) {
-			observation.setValue(new org.hl7.fhir.r4.model.StringType(value));
+			String coded = mapping.valueCode(analysisCode, varCode, value);
+
+			/** A value the calling system names its own way travels coded, as text otherwise */
+			if (!coded.isEmpty()) {
+				CodeableConcept named = new CodeableConcept();
+
+				named.addCoding().setCode(coded);
+				named.setText(value);
+
+				observation.setValue(named);
+			} else {
+				/** A result taken from a dictionary is one the calling system expects named, and
+				 *  it refuses it on its side, where the laboratory never sees it. A result the
+				 *  laboratory simply wrote stays text and says nothing. */
+				if (!jsonArray(variable, "possible_values").isEmpty()) {
+					logger.warn("Value {} of {} on {} travels as text, {} declares no name for it,"
+							+ " and may refuse the result", value, varCode, analysisCode,
+							client.externalSystem());
+				}
+
+				observation.setValue(new org.hl7.fhir.r4.model.StringType(value));
+			}
 		}
 
 		addRange(observation, jsonField(variable, "normal_min"), jsonField(variable, "normal_max"), unit);

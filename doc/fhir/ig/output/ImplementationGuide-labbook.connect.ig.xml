@@ -11,7 +11,7 @@
   <name value="LabBookConnectIG"/>
   <title value="LabBook Connect, FHIR Implementation Guide"/>
   <status value="draft"/>
-  <date value="2026-11-09T08:36:26+00:00"/>
+  <date value="2026-11-26T13:37:21+00:00"/>
   <publisher value="Fondation Merieux"/>
   <description value="How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect."/>
   <packageId value="labbook.connect.ig"/>
@@ -286,11 +286,55 @@
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
+        <reference value="StructureDefinition/labbook-report"/>
+      </reference>
+      <name value="Report of an analysis"/>
+      <description value="The results of one requested analysis, handed out only once the laboratory has biologically validated them."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="DiagnosticReport"/>
+      </extension>
+      <reference>
+        <reference value="DiagnosticReport/312-675"/>
+      </reference>
+      <name value="Report, as the facade publishes it"/>
+      <description value="The report of one analysis, naming the result above. Its id holds the record and the analysis it answers."/>
+      <exampleCanonical value="http://fhir.labbook-connect/ig/StructureDefinition/labbook-report"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
         <reference value="StructureDefinition/labbook-analysis-request"/>
       </reference>
       <name value="Requested analysis"/>
       <description value="One requested analysis. The laboratory recognises it by its LOINC code, so that code has to be there."/>
       <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/labbook-result"/>
+      </reference>
+      <name value="Result"/>
+      <description value="One validated result. A result the laboratory measured comes as a number with its unit, anything else comes as the text the laboratory wrote."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/LabBookResultExample"/>
+      </reference>
+      <name value="Result, as the facade publishes it"/>
+      <description value="One validated result of an amylase, with the reference range of the laboratory. Names and values are made up."/>
+      <exampleCanonical value="http://fhir.labbook-connect/ig/StructureDefinition/labbook-result"/>
     </resource>
     <page>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">

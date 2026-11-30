@@ -8,7 +8,7 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.labbook-connect/ig/ImplementationGuide/labbook.connect.ig | *Version*:0.1.0 |
-| Draft as of 2026-11-09 | *Computable Name*:LabBookConnectIG |
+| Draft as of 2026-11-26 | *Computable Name*:LabBookConnectIG |
 
 This guide describes the FHIR exchange between an outside system, such as OpenMRS, and the LabBook laboratory information system.
 
@@ -20,7 +20,10 @@ LabBook itself does not speak FHIR. The exchange goes through the FHIR facade of
 | :--- | :--- | :--- |
 | Read a patient, search patients | `GET Patient` | in service |
 | Create a record from a request | `POST`of a transaction Bundle | in service |
-| Send the results back | `DiagnosticReport`,`Observation` | to come |
+| Cancel a requested analysis | `POST`of a Bundle holding cancelled requests | in service |
+| Follow where a request stands | `GET Task` | in service |
+| Send the results back | `GET DiagnosticReport`,`Observation` | in service |
+| Read back one requested analysis | `GET ServiceRequest` | in service |
 
 ### Where the field by field mapping lives
 
@@ -39,7 +42,7 @@ The mapping of every LabBook field to its FHIR element is kept beside this guide
   "name" : "LabBookConnectIG",
   "title" : "LabBook Connect, FHIR Implementation Guide",
   "status" : "draft",
-  "date" : "2026-11-09T08:36:26+00:00",
+  "date" : "2026-11-26T13:37:21+00:00",
   "publisher" : "Fondation Merieux",
   "description" : "How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect.",
   "packageId" : "labbook.connect.ig",
@@ -416,6 +419,38 @@ The mapping of every LabBook field to its FHIR element is kept beside this guide
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-labbook-report.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/labbook-report"
+      },
+      "name" : "Report of an analysis",
+      "description" : "The results of one requested analysis, handed out only once the laboratory has biologically validated them.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "DiagnosticReport"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "DiagnosticReport-312-675.html"
+      }],
+      "reference" : {
+        "reference" : "DiagnosticReport/312-675"
+      },
+      "name" : "Report, as the facade publishes it",
+      "description" : "The report of one analysis, naming the result above. Its id holds the record and the analysis it answers.",
+      "exampleCanonical" : "http://fhir.labbook-connect/ig/StructureDefinition/labbook-report"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "StructureDefinition-labbook-analysis-request.html"
       }],
       "reference" : {
@@ -424,6 +459,38 @@ The mapping of every LabBook field to its FHIR element is kept beside this guide
       "name" : "Requested analysis",
       "description" : "One requested analysis. The laboratory recognises it by its LOINC code, so that code has to be there.",
       "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-labbook-result.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/labbook-result"
+      },
+      "name" : "Result",
+      "description" : "One validated result. A result the laboratory measured comes as a number with its unit, anything else comes as the text the laboratory wrote.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Observation"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Observation-LabBookResultExample.html"
+      }],
+      "reference" : {
+        "reference" : "Observation/LabBookResultExample"
+      },
+      "name" : "Result, as the facade publishes it",
+      "description" : "One validated result of an amylase, with the reference range of the laboratory. Names and values are made up.",
+      "exampleCanonical" : "http://fhir.labbook-connect/ig/StructureDefinition/labbook-result"
     }],
     "page" : {
       "extension" : [{

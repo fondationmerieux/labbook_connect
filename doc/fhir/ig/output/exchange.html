@@ -141,6 +141,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="#what-the-caller-sends" id="markdown-toc-what-the-caller-sends">What the caller sends</a></li>
   <li><a href="#what-comes-back-when-the-record-is-created" id="markdown-toc-what-comes-back-when-the-record-is-created">What comes back when the record is created</a></li>
   <li><a href="#what-comes-back-when-the-request-is-refused" id="markdown-toc-what-comes-back-when-the-request-is-refused">What comes back when the request is refused</a></li>
+  <li><a href="#cancelling-a-request" id="markdown-toc-cancelling-a-request">Cancelling a request</a></li>
+  <li><a href="#reading-what-has-changed" id="markdown-toc-reading-what-has-changed">Reading what has changed</a></li>
+  <li><a href="#reading-the-results" id="markdown-toc-reading-the-results">Reading the results</a></li>
+  <li><a href="#reading-back-one-requested-analysis" id="markdown-toc-reading-back-one-requested-analysis">Reading back one requested analysis</a></li>
+  <li><a href="#when-the-two-reference-data-do-not-agree" id="markdown-toc-when-the-two-reference-data-do-not-agree">When the two reference data do not agree</a></li>
 </ul>
 
 </div>
@@ -240,6 +245,102 @@ the same one.</p>
 
 <p>Nothing is created on a refusal, the whole transaction is dropped.</p>
 
+<h3 id="cancelling-a-request">Cancelling a request</h3>
+
+<p>A Bundle whose every ServiceRequest carries a status other than <code class="language-plaintext highlighter-rouge">active</code> cancels the analyses it
+names, instead of asking for new ones. Each one is named by its <code class="language-plaintext highlighter-rouge">replaces</code>, which points at the
+request the laboratory already knows.</p>
+
+<p>The analysis leaves the record, the bill of the record is corrected, and the record itself is
+closed when its last analysis leaves. An analysis whose result is already entered stays, the work
+was done, and the answer is a 409.</p>
+
+<h3 id="reading-what-has-changed">Reading what has changed</h3>
+
+<p>The calling system asks for the record requests whose state moved since its last call.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET http://&lt;address of LabBook Connect&gt;/fhir/Task?_lastUpdated=gt2026-11-10T08:00:00Z
+</code></pre></div></div>
+
+<p>Each answer carries one Task per record, with the state of the record translated.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>LabBook</th>
+      <th>Task.status</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>new</td>
+      <td>received</td>
+      <td>the laboratory holds the request</td>
+    </tr>
+    <tr>
+      <td>administratively validated</td>
+      <td>accepted</td>
+      <td>the request is accepted, no work started</td>
+    </tr>
+    <tr>
+      <td>technically validated, or partly validated</td>
+      <td>in-progress</td>
+      <td>results exist, none are handed out yet</td>
+    </tr>
+    <tr>
+      <td>biologically validated</td>
+      <td>completed</td>
+      <td>the results are available</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Only <code class="language-plaintext highlighter-rouge">completed</code> means the results can be read. Before that the laboratory hands out nothing.</p>
+
+<p>A Task in that state names its reports in <code class="language-plaintext highlighter-rouge">output</code>, one per requested analysis.</p>
+
+<h3 id="reading-the-results">Reading the results</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET http://&lt;address of LabBook Connect&gt;/fhir/DiagnosticReport?_id=&lt;the id read in the Task&gt;
+    &amp;_include=DiagnosticReport:result
+    &amp;_include=DiagnosticReport:subject
+</code></pre></div></div>
+
+<p>The answer holds the report, its results, and the patient when the calling system is not the one
+that holds it. A report carries only the results the laboratory validated biologically, and its id
+holds the record and the analysis it answers, written <code class="language-plaintext highlighter-rouge">312-675</code>.</p>
+
+<p>Each result carries the reference range of the laboratory and the interpretation it worked out,
+<code class="language-plaintext highlighter-rouge">L</code>, <code class="language-plaintext highlighter-rouge">H</code> or <code class="language-plaintext highlighter-rouge">N</code>. These are the bounds of the laboratory that ran the analysis, not those of the
+calling system, and the two may well differ.</p>
+
+<h3 id="reading-back-one-requested-analysis">Reading back one requested analysis</h3>
+
+<p>The calling system knows a requested analysis by the reference it gave when it asked for it, and
+can come back to that reference to learn the number the laboratory gave to the request.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET http://&lt;address of LabBook Connect&gt;/fhir/ServiceRequest/&lt;the reference you gave&gt;
+</code></pre></div></div>
+
+<p>The first identifier of the answer is that number, the one the laboratory prints on its reports
+and its labels. The answer also carries the analysis, the patient, and whether the laboratory still
+has work to do on it.</p>
+
+<h3 id="when-the-two-reference-data-do-not-agree">When the two reference data do not agree</h3>
+
+<p>The LOINC code carries this exchange, but it does not carry everything. It is missing on some
+analyses, the same measure sometimes holds a different code on each side, and it does not code the
+values of a result taken from a list, such as positive or negative.</p>
+
+<p>What differs is declared in a file held by LabBook Connect, one per calling system. That file
+states the code of an analysis, the code of a result variable, the name of its values, the unit
+expected, the factor between two units, and how many decimals are kept. It is written when the
+exchange is set up, and the installation guide gives its shape.</p>
+
+<p>Nothing in this guide depends on that file: a calling system whose codes are the same as those of
+the laboratory needs none.</p>
+
 
 
 
@@ -259,7 +360,7 @@ the same one.</p>
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="">Fondation Merieux</a>.  Package labbook.connect.ig#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Nov 9, 2026 08:36+0000">2026-11-09</span>
+          IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="">Fondation Merieux</a>.  Package labbook.connect.ig#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Thu, Nov 26, 2026 13:37+0000">2026-11-26</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

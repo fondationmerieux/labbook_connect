@@ -1,16 +1,20 @@
 LabBookConnectIG : Validation Results
 =========================================
 
-err = 0, warn = 12, info = 7, broken links = 0
+err = 0, warn = 15, info = 9, broken links = 0
 $--
 Generated $--. FHIR version $-- for labbook.connect.ig#$-- (canonical = http://fhir.labbook-connect/ig)
  Build Errors : 0 / 12 / 0
  /ig/fsh-generated/resources/Bundle-RecordRequestExample : 0 / 0 / 7
+ /ig/fsh-generated/resources/DiagnosticReport-312-675 : 0 / 1 / 1
  /ig/fsh-generated/resources/ImplementationGuide-labbook.connect.ig : 0 / 0 / 2
+ /ig/fsh-generated/resources/Observation-LabBookResultExample : 0 / 2 / 1
  /ig/fsh-generated/resources/Patient-LabBookPatientExample : 0 / 1 / 1
  /ig/fsh-generated/resources/StructureDefinition-labbook-analysis-request : 0 / 0 / 4
  /ig/fsh-generated/resources/StructureDefinition-labbook-patient : 0 / 0 / 2
  /ig/fsh-generated/resources/StructureDefinition-labbook-record-task : 0 / 0 / 3
+ /ig/fsh-generated/resources/StructureDefinition-labbook-report : 0 / 0 / 2
+ /ig/fsh-generated/resources/StructureDefinition-labbook-result : 0 / 0 / 2
 </table>
 
 == n/a ==
@@ -31,8 +35,17 @@ WARNING: 4: The HTML fragment 'globals-table.xhtml' is not included anywhere in 
 == fsh-generated/resources/Bundle-RecordRequestExample.json ==
 
 
+== fsh-generated/resources/DiagnosticReport-312-675.json ==
+WARNING: DiagnosticReport/312-675: DiagnosticReport.code.coding[1].system: A definition for the code system 'urn:labbook:analysis-code' could not be found, so this coding was not checked. The CodeableConcept is still valid: another coding is in the value set
+
+
 == fsh-generated/resources/ImplementationGuide-labbook.connect.ig.json ==
 INFORMATION: Resource: The resource ImplementationGuide/labbook.connect.ig could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/Observation-LabBookResultExample.json ==
+WARNING: Observation/LabBookResultExample: Observation.code.coding[1].system: A definition for the code system 'urn:labbook:variable-code' could not be found, so this coding was not checked. The CodeableConcept is still valid: another coding is in the value set
+WARNING: Observation/LabBookResultExample: Observation: Best Practice Recommendation: In general, all observations should have a performer
 
 
 == fsh-generated/resources/Patient-LabBookPatientExample.json ==
@@ -51,5 +64,13 @@ INFORMATION: Resource: The resource StructureDefinition/labbook-patient could us
 == fsh-generated/resources/StructureDefinition-labbook-record-task.json ==
 INFORMATION: Resource: The resource StructureDefinition/labbook-record-task could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 INFORMATION: StructureDefinition.where(url = 'http://fhir.labbook-connect/ig/StructureDefinition/labbook-record-task'): The Implementation Guide contains no explicitly linked examples for this profile
+
+
+== fsh-generated/resources/StructureDefinition-labbook-report.json ==
+INFORMATION: Resource: The resource StructureDefinition/labbook-report could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-labbook-result.json ==
+INFORMATION: Resource: The resource StructureDefinition/labbook-result could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 

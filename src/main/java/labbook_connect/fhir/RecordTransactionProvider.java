@@ -70,12 +70,14 @@ public class RecordTransactionProvider {
 	private static final DateTimeFormatter FORMAT_DATE     = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
 	private final LabBookClient client;
+	private final Mapping        mapping;
 
 	/**
 	 * @param client Client of the LabBook API.
 	 */
-	public RecordTransactionProvider(LabBookClient client) {
-		this.client = client;
+	public RecordTransactionProvider(LabBookClient client, Mapping mapping) {
+		this.client  = client;
+		this.mapping = mapping;
 	}
 
 	/**
@@ -484,6 +486,11 @@ public class RecordTransactionProvider {
 						code = coding.getCode();
 					}
 				}
+			}
+
+			/** The laboratory may hold this analysis under a code of its own, the file says so */
+			if (code.isEmpty()) {
+				code = mapping.analysisOf(loinc);
 			}
 
 			String urgent = "N";

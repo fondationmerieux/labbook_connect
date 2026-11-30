@@ -59,3 +59,63 @@ The message always arrives in an OperationOutcome, with one of these HTTP status
 
 Nothing is created on a refusal, the whole transaction is dropped.
 
+### Cancelling a request
+
+A Bundle whose every ServiceRequest carries a status other than `active` cancels the analyses it names, instead of asking for new ones. Each one is named by its `replaces`, which points at the request the laboratory already knows.
+
+The analysis leaves the record, the bill of the record is corrected, and the record itself is closed when its last analysis leaves. An analysis whose result is already entered stays, the work was done, and the answer is a 409.
+
+### Reading what has changed
+
+The calling system asks for the record requests whose state moved since its last call.
+
+```
+GET http://<address of LabBook Connect>/fhir/Task?_lastUpdated=gt2026-11-10T08:00:00Z
+
+```
+
+Each answer carries one Task per record, with the state of the record translated.
+
+| | | |
+| :--- | :--- | :--- |
+| new | received | the laboratory holds the request |
+| administratively validated | accepted | the request is accepted, no work started |
+| technically validated, or partly validated | in-progress | results exist, none are handed out yet |
+| biologically validated | completed | the results are available |
+
+Only `completed` means the results can be read. Before that the laboratory hands out nothing.
+
+A Task in that state names its reports in `output`, one per requested analysis.
+
+### Reading the results
+
+```
+GET http://<address of LabBook Connect>/fhir/DiagnosticReport?_id=<the id read in the Task>
+    &_include=DiagnosticReport:result
+    &_include=DiagnosticReport:subject
+
+```
+
+The answer holds the report, its results, and the patient when the calling system is not the one that holds it. A report carries only the results the laboratory validated biologically, and its id holds the record and the analysis it answers, written `312-675`.
+
+Each result carries the reference range of the laboratory and the interpretation it worked out, `L`, `H` or `N`. These are the bounds of the laboratory that ran the analysis, not those of the calling system, and the two may well differ.
+
+### Reading back one requested analysis
+
+The calling system knows a requested analysis by the reference it gave when it asked for it, and can come back to that reference to learn the number the laboratory gave to the request.
+
+```
+GET http://<address of LabBook Connect>/fhir/ServiceRequest/<the reference you gave>
+
+```
+
+The first identifier of the answer is that number, the one the laboratory prints on its reports and its labels. The answer also carries the analysis, the patient, and whether the laboratory still has work to do on it.
+
+### When the two reference data do not agree
+
+The LOINC code carries this exchange, but it does not carry everything. It is missing on some analyses, the same measure sometimes holds a different code on each side, and it does not code the values of a result taken from a list, such as positive or negative.
+
+What differs is declared in a file held by LabBook Connect, one per calling system. That file states the code of an analysis, the code of a result variable, the name of its values, the unit expected, the factor between two units, and how many decimals are kept. It is written when the exchange is set up, and the installation guide gives its shape.
+
+Nothing in this guide depends on that file: a calling system whose codes are the same as those of the laboratory needs none.
+

@@ -29,9 +29,9 @@ public class App {
 	private static final Logger logger = LoggerFactory.getLogger(App.class);
 	
 	/** Current application version string. */
-	public static final String VERSION  = "1.1.0";
+	public static final String VERSION  = "1.1.1";
 	/** Numeric application version (used for comparisons). */
-	public static final int NUM_VERSION = 10100;
+	public static final int NUM_VERSION = 10101;
 
 	/** Connect settings, optional: without it the log level is info and the FHIR facade is not configured */
 	public static final String SETTING_FILE = "/storage/resource/connect/connect.toml";

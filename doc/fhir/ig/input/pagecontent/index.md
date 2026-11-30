@@ -11,7 +11,10 @@ back.
 |---|---|---|
 | Read a patient, search patients | `GET Patient` | in service |
 | Create a record from a request | `POST` of a transaction Bundle | in service |
-| Send the results back | `DiagnosticReport`, `Observation` | to come |
+| Cancel a requested analysis | `POST` of a Bundle holding cancelled requests | in service |
+| Follow where a request stands | `GET Task` | in service |
+| Send the results back | `GET DiagnosticReport`, `Observation` | in service |
+| Read back one requested analysis | `GET ServiceRequest` | in service |
 
 ### Where the field by field mapping lives
 

@@ -169,11 +169,29 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="StructureDefinition-labbook-report.html"
+                  title="StructureDefinition/labbook-report">Report of an analysis</a>
+            </td>
+            <td>
+<p>The results of one requested analysis, handed out only once the laboratory has biologically validated them.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="StructureDefinition-labbook-analysis-request.html"
                   title="StructureDefinition/labbook-analysis-request">Requested analysis</a>
             </td>
             <td>
 <p>One requested analysis. The laboratory recognises it by its LOINC code, so that code has to be there.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-labbook-result.html"
+                  title="StructureDefinition/labbook-result">Result</a>
+            </td>
+            <td>
+<p>One validated result. A result the laboratory measured comes as a number with its unit, anything else comes as the text the laboratory wrote.</p>
 </td>
          </tr>
       </tbody>
@@ -202,6 +220,23 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p>The single call an outside system makes to create a record. Names, dates and references are made up.</p>
 </td>
          </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DiagnosticReport-312-675.html" title="DiagnosticReport/312-675">Report, as the facade publishes it</a>
+            </td>
+            <td>
+<p>The report of one analysis, naming the result above. Its id holds the record and the analysis it answers.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-LabBookResultExample.html"
+                  title="Observation/LabBookResultExample">Result, as the facade publishes it</a>
+            </td>
+            <td>
+<p>One validated result of an amylase, with the reference range of the laboratory. Names and values are made up.</p>
+</td>
+         </tr>
       </tbody>
    </table>
 </div>
@@ -222,7 +257,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="">Fondation Merieux</a>.  Package labbook.connect.ig#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Nov 9, 2026 08:36+0000">2026-11-09</span>
+          IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="">Fondation Merieux</a>.  Package labbook.connect.ig#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Thu, Nov 26, 2026 13:37+0000">2026-11-26</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

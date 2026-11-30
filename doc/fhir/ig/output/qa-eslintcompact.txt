@@ -13,13 +13,18 @@ Generic: line 0, col 0, Warning - The HTML fragment 'ip-statements.xhtml' is not
 Generic: line 0, col 0, Warning - An HTML fragment from the set [cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml] is not included anywhere in the produced implementation guide (NOTFOUND)
 Generic: line 0, col 0, Warning - An HTML fragment from the set [dependency-table.xhtml, dependency-table-short.xhtml, dependency-table-nontech.xhtml] is not included anywhere in the produced implementation guide (NOTFOUND)
 Generic: line 0, col 0, Warning - The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced implementation guide (NOTFOUND)
+/ig/fsh-generated/resources/DiagnosticReport-312-675.json: line 10, col 4, Warning - A definition for the code system 'urn:labbook:analysis-code' could not be found, so this coding was not checked. The CodeableConcept is still valid: another coding is in the value set (NOTFOUND)
 /ig/fsh-generated/resources/ImplementationGuide-labbook.connect.ig.json: line 0, col 0, Info - The resource ImplementationGuide/labbook.connect.ig could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html) (BUSINESSRULE)
+/ig/fsh-generated/resources/Observation-LabBookResultExample.json: line 10, col 4, Warning - A definition for the code system 'urn:labbook:variable-code' could not be found, so this coding was not checked. The CodeableConcept is still valid: another coding is in the value set (NOTFOUND)
+/ig/fsh-generated/resources/Observation-LabBookResultExample.json: line 1, col 2, Warning - Best Practice Recommendation: In general, all observations should have a performer (INVALID)
 /ig/fsh-generated/resources/StructureDefinition-labbook-analysis-request.json: line 1, col 30408, Info - The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.0 is deprecated with the note: 'Use additionalBinding extension or element instead' (BUSINESSRULE)
 /ig/fsh-generated/resources/StructureDefinition-labbook-analysis-request.json: line 0, col 0, Info - The resource StructureDefinition/labbook-analysis-request could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html) (BUSINESSRULE)
 /ig/fsh-generated/resources/StructureDefinition-labbook-analysis-request.json: line 0, col 0, Info - The Implementation Guide contains no explicitly linked examples for this profile (BUSINESSRULE)
 /ig/fsh-generated/resources/StructureDefinition-labbook-patient.json: line 0, col 0, Info - The resource StructureDefinition/labbook-patient could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html) (BUSINESSRULE)
 /ig/fsh-generated/resources/StructureDefinition-labbook-record-task.json: line 0, col 0, Info - The resource StructureDefinition/labbook-record-task could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html) (BUSINESSRULE)
 /ig/fsh-generated/resources/StructureDefinition-labbook-record-task.json: line 0, col 0, Info - The Implementation Guide contains no explicitly linked examples for this profile (BUSINESSRULE)
+/ig/fsh-generated/resources/StructureDefinition-labbook-report.json: line 0, col 0, Info - The resource StructureDefinition/labbook-report could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html) (BUSINESSRULE)
+/ig/fsh-generated/resources/StructureDefinition-labbook-result.json: line 0, col 0, Info - The resource StructureDefinition/labbook-result could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html) (BUSINESSRULE)
 
-err = 0, warn = 12, info = 7, broken links = 0
+err = 0, warn = 15, info = 9, broken links = 0
 IG Publisher Version: 3.0.1

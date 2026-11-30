@@ -3,6 +3,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.1.1] - 2026-11-26
+### Added
+- Requested analysis read on /fhir/ServiceRequest, carrying the record number of the laboratory
+
+### Fixed
+- logback.xml was never packed in the jar, so the whole log came out in debug on the console
+- Jetty kept at info, its thread pool drowned the log
+
 ## [1.1.0] - 2026-11-10
 ### Security
 - Base image eclipse-temurin:21 -> sapmachine:21, without the compromised eMudhra root

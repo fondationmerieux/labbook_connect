@@ -17,7 +17,7 @@
   fhir:ImplementationGuide.name [ fhir:value "LabBookConnectIG"] ;
   fhir:ImplementationGuide.title [ fhir:value "LabBook Connect, FHIR Implementation Guide"] ;
   fhir:ImplementationGuide.status [ fhir:value "draft"] ;
-  fhir:ImplementationGuide.date [ fhir:value "2026-11-09T08:36:26+00:00"^^xsd:dateTime] ;
+  fhir:ImplementationGuide.date [ fhir:value "2026-11-26T13:37:21+00:00"^^xsd:dateTime] ;
   fhir:ImplementationGuide.publisher [ fhir:value "Fondation Merieux"] ;
   fhir:ImplementationGuide.description [ fhir:value "How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect."] ;
   fhir:ImplementationGuide.packageId [ fhir:value "labbook.connect.ig"] ;
@@ -428,12 +428,74 @@
          fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <http://fhir.labbook-connect/ig/StructureDefinition/labbook-report> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/labbook-report" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Report of an analysis" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The results of one requested analysis, handed out only once the laboratory has biologically validated them." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 5 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "DiagnosticReport" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <http://fhir.labbook-connect/ig/DiagnosticReport/312-675> ;
+         fhir:Reference.reference [ fhir:value "DiagnosticReport/312-675" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Report, as the facade publishes it" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The report of one analysis, naming the result above. Its id holds the record and the analysis it answers." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "http://fhir.labbook-connect/ig/StructureDefinition/labbook-report" ;
+         fhir:link <http://fhir.labbook-connect/ig/StructureDefinition/labbook-report>
+       ]
+     ], [
+       fhir:index 6 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
          fhir:link <http://fhir.labbook-connect/ig/StructureDefinition/labbook-analysis-request> ;
          fhir:Reference.reference [ fhir:value "StructureDefinition/labbook-analysis-request" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Requested analysis" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "One requested analysis. The laboratory recognises it by its LOINC code, so that code has to be there." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 7 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <http://fhir.labbook-connect/ig/StructureDefinition/labbook-result> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/labbook-result" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Result" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "One validated result. A result the laboratory measured comes as a number with its unit, anything else comes as the text the laboratory wrote." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 8 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Observation" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <http://fhir.labbook-connect/ig/Observation/LabBookResultExample> ;
+         fhir:Reference.reference [ fhir:value "Observation/LabBookResultExample" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Result, as the facade publishes it" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "One validated result of an amylase, with the reference range of the laboratory. Names and values are made up." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "http://fhir.labbook-connect/ig/StructureDefinition/labbook-result" ;
+         fhir:link <http://fhir.labbook-connect/ig/StructureDefinition/labbook-result>
+       ]
      ] ;
      fhir:ImplementationGuide.definition.page [
        fhir:Element.extension [

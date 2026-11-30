@@ -235,10 +235,10 @@ public class TaskResourceProvider implements IResourceProvider {
 		JsonObject patient = row.getJsonObject("patient");
 
 		if (patient != null) {
-			String code = jsonField(patient, "pat_code");
+			String reference = patientReference(patient);
 
-			if (!code.isEmpty()) {
-				task.setFor(new Reference("Patient/" + code));
+			if (!reference.isEmpty()) {
+				task.setFor(new Reference("Patient/" + reference));
 			}
 		}
 
@@ -308,6 +308,23 @@ public class TaskResourceProvider implements IResourceProvider {
 		}
 
 		setter.accept(new org.hl7.fhir.r4.model.DateTimeType(value.replace(' ', 'T')));
+	}
+
+	/**
+	 * Returns the patient reference to put on a task. The calling system only
+	 * answers to the id of its own Patient resource, so that one comes first, and
+	 * the LabBook code is the fallback.
+	 */
+	private String patientReference(JsonObject patient) {
+		for (JsonObject reference : jsonArray(patient, "pat_resource")) {
+			String ref = jsonField(reference, "ref");
+
+			if (!ref.isEmpty()) {
+				return ref;
+			}
+		}
+
+		return jsonField(patient, "pat_code");
 	}
 
 	/**
