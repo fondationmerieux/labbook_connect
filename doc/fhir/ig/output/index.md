@@ -8,7 +8,7 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.labbook-connect/ig/ImplementationGuide/labbook.connect.ig | *Version*:0.1.0 |
-| Draft as of 2026-11-26 | *Computable Name*:LabBookConnectIG |
+| Draft as of 2026-12-01 | *Computable Name*:LabBookConnectIG |
 
 This guide describes the FHIR exchange between an outside system, such as OpenMRS, and the LabBook laboratory information system.
 
@@ -42,7 +42,7 @@ The mapping of every LabBook field to its FHIR element is kept beside this guide
   "name" : "LabBookConnectIG",
   "title" : "LabBook Connect, FHIR Implementation Guide",
   "status" : "draft",
-  "date" : "2026-11-26T13:37:21+00:00",
+  "date" : "2026-12-01T07:54:15+00:00",
   "publisher" : "Fondation Merieux",
   "description" : "How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect.",
   "packageId" : "labbook.connect.ig",
@@ -66,7 +66,7 @@ The mapping of every LabBook field to its FHIR element is kept beside this guide
     }],
     "uri" : "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
     "packageId" : "hl7.fhir.uv.extensions.r4",
-    "version" : "5.4.0"
+    "version" : "5.4.1"
   }],
   "definition" : {
     "extension" : [{

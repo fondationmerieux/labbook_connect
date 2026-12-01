@@ -17,7 +17,7 @@
   fhir:ImplementationGuide.name [ fhir:value "LabBookConnectIG"] ;
   fhir:ImplementationGuide.title [ fhir:value "LabBook Connect, FHIR Implementation Guide"] ;
   fhir:ImplementationGuide.status [ fhir:value "draft"] ;
-  fhir:ImplementationGuide.date [ fhir:value "2026-11-26T13:37:21+00:00"^^xsd:dateTime] ;
+  fhir:ImplementationGuide.date [ fhir:value "2026-12-01T07:54:15+00:00"^^xsd:dateTime] ;
   fhir:ImplementationGuide.publisher [ fhir:value "Fondation Merieux"] ;
   fhir:ImplementationGuide.description [ fhir:value "How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect."] ;
   fhir:ImplementationGuide.packageId [ fhir:value "labbook.connect.ig"] ;
@@ -53,7 +53,7 @@
        fhir:link <http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions>
      ] ;
      fhir:ImplementationGuide.dependsOn.packageId [ fhir:value "hl7.fhir.uv.extensions.r4" ] ;
-     fhir:ImplementationGuide.dependsOn.version [ fhir:value "5.4.0" ]
+     fhir:ImplementationGuide.dependsOn.version [ fhir:value "5.4.1" ]
   ] ;
   fhir:ImplementationGuide.definition [
      fhir:Element.extension [

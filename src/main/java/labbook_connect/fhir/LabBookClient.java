@@ -55,7 +55,6 @@ public class LabBookClient {
 	private final String clientSecret;
 
 	/** Short name LabBook keeps for the system that sends the requests */
-	private final String externalSystem;
 
 	private final HttpClient http;
 
@@ -76,15 +75,11 @@ public class LabBookClient {
 			clientId     = setting.getString("labbook.client_id", "");
 			clientSecret = setting.getString("labbook.client_secret", "");
 
-			externalSystem = setting.getString("external.system_name", "");
-
 			logger.info("FHIR facade configured for LabBook at {}, client {}", url, clientId);
 		} else {
 			url          = "";
 			clientId     = "";
 			clientSecret = "";
-
-			externalSystem = "";
 
 			logger.warn("FHIR facade not configured, {} is missing, LabBook will not be called", SETTING_FILE);
 		}
@@ -128,7 +123,7 @@ public class LabBookClient {
 	 * @return The configured name, empty when none was given.
 	 */
 	public String externalSystem() {
-		return externalSystem;
+		return AuthenticationInterceptor.current();
 	}
 
 	/**

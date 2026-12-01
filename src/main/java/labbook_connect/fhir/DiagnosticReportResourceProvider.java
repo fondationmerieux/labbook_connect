@@ -40,7 +40,7 @@ import jakarta.json.JsonValue;
  *
  * The logical id holds the record and the analysis, 312-675, because LabBook
  * reads the results of a whole record while a report answers one analysis.
- * Mapping follows doc/fhir/mapping.md.
+ * Mapping follows doc/fhir/mappings.current().md.
  **/
 public class DiagnosticReportResourceProvider implements IResourceProvider {
 
@@ -62,17 +62,17 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 
 	/** Patient provider, so that a report can answer its subject when asked to */
 	private final PatientResourceProvider patient;
-	private final Mapping                 mapping;
+	private final Mappings                mappings;
 
 	/**
 	 * @param client Client of the LabBook API.
 	 * @param patient Provider that reads a patient from LabBook.
 	 */
 	public DiagnosticReportResourceProvider(LabBookClient client, PatientResourceProvider patient,
-			Mapping mapping) {
+			Mappings mappings) {
 		this.client  = client;
 		this.patient = patient;
-		this.mapping = mapping;
+		this.mappings = mappings;
 	}
 
 	@Override
@@ -250,7 +250,7 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 		String anaCode = jsonField(analysis, "ana_code");
 
 		/** The code of the calling system wins, the laboratory may hold another one or none */
-		String loinc = mapping.analysisCode(anaCode);
+		String loinc = mappings.current().analysisCode(anaCode);
 
 		if (loinc.isEmpty()) {
 			loinc = jsonField(analysis, "loinc");
@@ -308,7 +308,7 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 		String varCode = jsonField(variable, "code_var");
 
 		/** Same rule as the analysis, the code of the calling system wins */
-		String loinc = mapping.variableCode(analysisCode, varCode);
+		String loinc = mappings.current().variableCode(analysisCode, varCode);
 
 		if (loinc.isEmpty()) {
 			loinc = jsonField(variable, "loinc");
@@ -325,11 +325,11 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 
 			/** The unit of the calling system may be another one, and it keeps its own whatever
 			 *  we send, so the value is brought into that unit here or it is read wrong there */
-			quantity.setValue(mapping.round(analysisCode, varCode,
-					mapping.convert(analysisCode, varCode,
+			quantity.setValue(mappings.current().round(analysisCode, varCode,
+					mappings.current().convert(analysisCode, varCode,
 							new java.math.BigDecimal(value.replace(',', '.')))));
 
-			String named = mapping.unit(analysisCode, varCode);
+			String named = mappings.current().unit(analysisCode, varCode);
 
 			if (!named.isEmpty()) {
 				quantity.setUnit(named);
@@ -339,7 +339,7 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 
 			observation.setValue(quantity);
 		} else if (!value.isEmpty()) {
-			String coded = mapping.valueCode(analysisCode, varCode, value);
+			String coded = mappings.current().valueCode(analysisCode, varCode, value);
 
 			/** A value the calling system names its own way travels coded, as text otherwise */
 			if (!coded.isEmpty()) {

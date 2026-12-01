@@ -10,7 +10,7 @@
   "name" : "LabBookConnectIG",
   "title" : "LabBook Connect, FHIR Implementation Guide",
   "status" : "draft",
-  "date" : "2026-11-26T13:37:21+00:00",
+  "date" : "2026-12-01T07:54:15+00:00",
   "publisher" : "Fondation Merieux",
   "description" : "How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect.",
   "packageId" : "labbook.connect.ig",
@@ -34,7 +34,7 @@
     }],
     "uri" : "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
     "packageId" : "hl7.fhir.uv.extensions.r4",
-    "version" : "5.4.0"
+    "version" : "5.4.1"
   }],
   "definition" : {
     "extension" : [{

@@ -19,8 +19,19 @@ client_secret = "CLIENT_SECRET_TO_ENTER"    # Its secret
 endpoint_lab27 = "/services/external/device/analyzer/lab27"
 endpoint_lab29 = "/services/external/device/analyzer/lab29"
 
-[external]
-# Short name of the software sending the requests, kept by LabBook.
-# Left empty, LabBook keeps the long URL that software sends.
-# Changing it later breaks the link with the records already received.
-system_name   = "OPENMRS"
+# Software allowed to call the FHIR facade. One block per software.
+# Without any block the facade refuses every request.
+#
+#   name             short name of that software, kept by LabBook with the records it sends,
+#                    and the name of its mapping file, mapping_<name>.toml.
+#                    Changing it later breaks the link with the records already received.
+#   user             the name it sends to log in
+#   password_sha256  the digest of its password, obtained with:
+#                        echo -n "the password" | sha256sum
+#
+# Basic carries the password on every call, so the facade is only worth something behind HTTPS.
+
+[[caller]]
+name            = "OPENMRS"
+user            = "openmrs"
+password_sha256 = "PASSWORD_DIGEST_TO_ENTER"

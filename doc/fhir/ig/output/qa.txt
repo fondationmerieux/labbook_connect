@@ -2,8 +2,8 @@ LabBookConnectIG : Validation Results
 =========================================
 
 err = 0, warn = 15, info = 9, broken links = 0
-IG Publisher Version: 3.0.1 Out of date - current version is 3.0.6
-Generated Thu Nov 26 13:38:05 UTC 2026. FHIR version 4.0.1 for labbook.connect.ig#0.1.0 (canonical = http://fhir.labbook-connect/ig)
+IG Publisher Version: 3.0.1 Out of date - current version is 3.0.8
+Generated Tue Dec 01 07:55:05 UTC 2026. FHIR version 4.0.1 for labbook.connect.ig#0.1.0 (canonical = http://fhir.labbook-connect/ig)
  Build Errors : 0 / 12 / 0
  /ig/fsh-generated/resources/Bundle-RecordRequestExample : 0 / 0 / 7
  /ig/fsh-generated/resources/DiagnosticReport-312-675 : 0 / 1 / 1
@@ -52,7 +52,7 @@ WARNING: Observation/LabBookResultExample: Observation: Best Practice Recommenda
 
 
 == fsh-generated/resources/StructureDefinition-labbook-analysis-request.json ==
-INFORMATION: StructureDefinition/labbook-analysis-request: StructureDefinition.snapshot.element[4].binding.extension[0]: The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.0 is deprecated with the note: 'Use additionalBinding extension or element instead'
+INFORMATION: StructureDefinition/labbook-analysis-request: StructureDefinition.snapshot.element[4].binding.extension[0]: The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.1 is deprecated with the note: 'Use additionalBinding extension or element instead'
 INFORMATION: Resource: The resource StructureDefinition/labbook-analysis-request could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 INFORMATION: StructureDefinition.where(url = 'http://fhir.labbook-connect/ig/StructureDefinition/labbook-analysis-request'): The Implementation Guide contains no explicitly linked examples for this profile
 

@@ -13,8 +13,8 @@ import labbook_connect.labbook_connect.App;
  * FHIR R4 facade of LabBook Connect.
  *
  * HAPI RestfulServer in Plain Server mode: no database of its own, every
- * resource is built from the LabBook API. Mounted on /fhir, it
- * answers /fhir/metadata with its CapabilityStatement.
+ * resource is built from the LabBook API. Mounted on /connect/fhir, it
+ * answers /connect/fhir/metadata with its CapabilityStatement.
  **/
 public class FhirServer extends RestfulServer {
 
@@ -42,17 +42,21 @@ public class FhirServer extends RestfulServer {
 		setServerName("LabBook Connect FHIR facade");
 		setServerVersion(App.VERSION);
 
-		/** Correspondence with the reference data of the calling system, read once */
-		Mapping mapping = new Mapping(client.externalSystem());
+		/** Who may call, and the mapping of each one, both read once */
+		Callers  callers  = new Callers();
+		Mappings mappings = new Mappings(callers.names());
 
 		/** One resource provider per FHIR resource, all sharing the same client */
 		PatientResourceProvider patient = new PatientResourceProvider(client);
 
 		registerProvider(patient);
-		registerProvider(new RecordTransactionProvider(client, mapping));
+		registerProvider(new RecordTransactionProvider(client, mappings));
 		registerProvider(new TaskResourceProvider(client));
 		registerProvider(new ServiceRequestResourceProvider(client));
-		registerProvider(new DiagnosticReportResourceProvider(client, patient, mapping));
+		registerProvider(new DiagnosticReportResourceProvider(client, patient, mappings));
+
+		/** Who calls is checked first, so a stranger never reaches a resource provider */
+		registerInterceptor(new AuthenticationInterceptor(callers));
 
 		/** Every request received, refused ones included, goes to the log */
 		registerInterceptor(new RequestLogInterceptor());

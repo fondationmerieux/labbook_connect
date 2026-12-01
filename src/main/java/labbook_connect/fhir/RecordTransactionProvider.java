@@ -44,7 +44,7 @@ import jakarta.json.JsonValue;
  * Takes a transaction Bundle holding the Patient, the Practitioner, one
  * ServiceRequest per requested analysis and the Task that groups them, and
  * calls the LabBook service record/det to create the record. Mapping follows
- * doc/fhir/mapping.md.
+ * doc/fhir/mappings.current().md.
  *
  * Samples are not exchanged: LabBook creates the default sample of each
  * analysis from its own settings.
@@ -70,14 +70,14 @@ public class RecordTransactionProvider {
 	private static final DateTimeFormatter FORMAT_DATE     = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
 	private final LabBookClient client;
-	private final Mapping        mapping;
+	private final Mappings       mappings;
 
 	/**
 	 * @param client Client of the LabBook API.
 	 */
-	public RecordTransactionProvider(LabBookClient client, Mapping mapping) {
+	public RecordTransactionProvider(LabBookClient client, Mappings mappings) {
 		this.client  = client;
-		this.mapping = mapping;
+		this.mappings = mappings;
 	}
 
 	/**
@@ -490,7 +490,7 @@ public class RecordTransactionProvider {
 
 			/** The laboratory may hold this analysis under a code of its own, the file says so */
 			if (code.isEmpty()) {
-				code = mapping.analysisOf(loinc);
+				code = mappings.current().analysisOf(loinc);
 			}
 
 			String urgent = "N";

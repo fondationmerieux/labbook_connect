@@ -6,7 +6,7 @@ profiles say what each resource holds, this page says what travels and what come
 One transaction Bundle, in a single call.
 
 ```
-POST http://<address of LabBook Connect>/fhir
+POST http://<address of LabBook Connect>/connect/fhir
 Content-Type: application/fhir+json
 ```
 
@@ -74,7 +74,7 @@ was done, and the answer is a 409.
 The calling system asks for the record requests whose state moved since its last call.
 
 ```
-GET http://<address of LabBook Connect>/fhir/Task?_lastUpdated=gt2026-11-10T08:00:00Z
+GET http://<address of LabBook Connect>/connect/fhir/Task?_lastUpdated=gt2026-11-10T08:00:00Z
 ```
 
 Each answer carries one Task per record, with the state of the record translated.
@@ -93,7 +93,7 @@ A Task in that state names its reports in `output`, one per requested analysis.
 ### Reading the results
 
 ```
-GET http://<address of LabBook Connect>/fhir/DiagnosticReport?_id=<the id read in the Task>
+GET http://<address of LabBook Connect>/connect/fhir/DiagnosticReport?_id=<the id read in the Task>
     &_include=DiagnosticReport:result
     &_include=DiagnosticReport:subject
 ```
@@ -112,7 +112,7 @@ The calling system knows a requested analysis by the reference it gave when it a
 can come back to that reference to learn the number the laboratory gave to the request.
 
 ```
-GET http://<address of LabBook Connect>/fhir/ServiceRequest/<the reference you gave>
+GET http://<address of LabBook Connect>/connect/fhir/ServiceRequest/<the reference you gave>
 ```
 
 The first identifier of the answer is that number, the one the laboratory prints on its reports

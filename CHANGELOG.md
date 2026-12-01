@@ -3,9 +3,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.1.2] - 2026-11-30
+### Security
+- FHIR facade closed to anyone but the callers declared in connect.toml, Basic authentication
+- Without a declared caller the facade refuses every request
+- Jetty DoSFilter in front of the facade, a caller sending too much is slowed down
+
+### Changed
+- Setting external.system_name replaced by one [[caller]] block per calling software
+- One mapping file per caller, named after it
+
+
 ## [1.1.1] - 2026-11-26
 ### Added
-- Requested analysis read on /fhir/ServiceRequest, carrying the record number of the laboratory
+- Requested analysis read on /connect/fhir/ServiceRequest, carrying the record number of the laboratory
 
 ### Fixed
 - logback.xml was never packed in the jar, so the whole log came out in debug on the console
@@ -17,20 +28,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 - FHIR facade, first part of the OpenMRS exchange, inactive without its setting file
-- FHIR R4 facade on /fhir, HAPI FHIR 8.12.1 in Plain Server mode
-- Patient read and search on /fhir/Patient, built from the LabBook external API
+- FHIR R4 facade on /connect/fhir, HAPI FHIR 8.12.1 in Plain Server mode
+- Patient read and search on /connect/fhir/Patient, built from the LabBook external API
 - Record creation from a FHIR transaction Bundle
 - Setting external.system_name, name of the calling system
 - Analysis taken from its LOINC code, LabBook code only on system urn:labbook:analysis-code
 - Only an active ServiceRequest creates a record, a cancelled one is ignored
 - Service /connect/test_fhir, checks that the facade obtains a token from LabBook
 - Clear error when LabBook does not know the analysis code
-- Record request read on /fhir/Task, with the LabBook record status translated
-- Record requests changed since a date searched on /fhir/Task, as an outside system polls them
-- Validated results answered on /fhir/DiagnosticReport, one report per analysis, with its Observation
+- Record request read on /connect/fhir/Task, with the LabBook record status translated
+- Record requests changed since a date searched on /connect/fhir/Task, as an outside system polls them
+- Validated results answered on /connect/fhir/DiagnosticReport, one report per analysis, with its Observation
 - Reference of the patient resource of the calling system kept and used in the answers
 - Access log of the facade, caller address, identity, status and time taken, refused requests included
-- Body of every request received and of every call to LabBook written to the log, debug level only
+- Body of every request received and of every call to LabBook written to the log, debug lel only
 - Setting file connect.toml, log level and FHIR facade
 - A Bundle holding only cancelled requests cancels the matching analyses instead of being refused
 

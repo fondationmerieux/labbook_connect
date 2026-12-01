@@ -156,7 +156,7 @@ profiles say what each resource holds, this page says what travels and what come
 
 <p>One transaction Bundle, in a single call.</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST http://&lt;address of LabBook Connect&gt;/fhir
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST http://&lt;address of LabBook Connect&gt;/connect/fhir
 Content-Type: application/fhir+json
 </code></pre></div></div>
 
@@ -259,7 +259,7 @@ was done, and the answer is a 409.</p>
 
 <p>The calling system asks for the record requests whose state moved since its last call.</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET http://&lt;address of LabBook Connect&gt;/fhir/Task?_lastUpdated=gt2026-11-10T08:00:00Z
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET http://&lt;address of LabBook Connect&gt;/connect/fhir/Task?_lastUpdated=gt2026-11-10T08:00:00Z
 </code></pre></div></div>
 
 <p>Each answer carries one Task per record, with the state of the record translated.</p>
@@ -302,7 +302,7 @@ was done, and the answer is a 409.</p>
 
 <h3 id="reading-the-results">Reading the results</h3>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET http://&lt;address of LabBook Connect&gt;/fhir/DiagnosticReport?_id=&lt;the id read in the Task&gt;
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET http://&lt;address of LabBook Connect&gt;/connect/fhir/DiagnosticReport?_id=&lt;the id read in the Task&gt;
     &amp;_include=DiagnosticReport:result
     &amp;_include=DiagnosticReport:subject
 </code></pre></div></div>
@@ -320,7 +320,7 @@ calling system, and the two may well differ.</p>
 <p>The calling system knows a requested analysis by the reference it gave when it asked for it, and
 can come back to that reference to learn the number the laboratory gave to the request.</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET http://&lt;address of LabBook Connect&gt;/fhir/ServiceRequest/&lt;the reference you gave&gt;
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET http://&lt;address of LabBook Connect&gt;/connect/fhir/ServiceRequest/&lt;the reference you gave&gt;
 </code></pre></div></div>
 
 <p>The first identifier of the answer is that number, the one the laboratory prints on its reports
@@ -360,7 +360,7 @@ the laboratory needs none.</p>
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="">Fondation Merieux</a>.  Package labbook.connect.ig#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Thu, Nov 26, 2026 13:37+0000">2026-11-26</span>
+          IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="">Fondation Merieux</a>.  Package labbook.connect.ig#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Dec 1, 2026 07:54+0000">2026-12-01</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

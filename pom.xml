@@ -75,6 +75,12 @@
 			<artifactId>jetty-ee10-servlet</artifactId>
 		</dependency>
 
+		<!-- DoSFilter, which holds back a caller sending too many requests at once -->
+		<dependency>
+			<groupId>org.eclipse.jetty.ee10</groupId>
+			<artifactId>jetty-ee10-servlets</artifactId>
+		</dependency>
+
 		<!-- Generic servlet container, the one App uses through ServletContainer -->
 		<dependency>
 			<groupId>org.glassfish.jersey.containers</groupId>

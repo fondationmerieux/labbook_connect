@@ -6,9 +6,15 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import java.util.EnumSet;
+
+import jakarta.servlet.DispatcherType;
+
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee10.servlet.FilterHolder;
 import org.eclipse.jetty.ee10.servlet.ServletHolder;
+import org.eclipse.jetty.ee10.servlets.DoSFilter;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.servlet.ServletContainer;
 import org.slf4j.Logger;
@@ -29,9 +35,9 @@ public class App {
 	private static final Logger logger = LoggerFactory.getLogger(App.class);
 	
 	/** Current application version string. */
-	public static final String VERSION  = "1.1.1";
+	public static final String VERSION  = "1.1.2";
 	/** Numeric application version (used for comparisons). */
-	public static final int NUM_VERSION = 10101;
+	public static final int NUM_VERSION = 10102;
 
 	/** Connect settings, optional: without it the log level is info and the FHIR facade is not configured */
 	public static final String SETTING_FILE = "/storage/resource/connect/connect.toml";
@@ -99,7 +105,15 @@ public class App {
         context.addServlet(servletHolder, "/*");
 
         /** FHIR facade: the longest path prefix wins over the Jersey catch-all */
-        context.addServlet(new ServletHolder(new FhirServer(labbook_client)), "/fhir/*");
+        context.addServlet(new ServletHolder(new FhirServer(labbook_client)), "/connect/fhir/*");
+
+        /**
+         * A caller sending far more requests than it should is held back before the facade
+         * sees it. The settings of DoSFilter are left as they are: 25 requests per second,
+         * where the exchange needs four every thirty seconds.
+         */
+        context.addFilter(new FilterHolder(new DoSFilter()), "/connect/fhir/*",
+                EnumSet.of(DispatcherType.REQUEST));
 
         /** RUN server */
         try {

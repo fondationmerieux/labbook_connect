@@ -52,7 +52,7 @@ WARNING: Observation/LabBookResultExample: Observation: Best Practice Recommenda
 
 
 == fsh-generated/resources/StructureDefinition-labbook-analysis-request.json ==
-INFORMATION: StructureDefinition/labbook-analysis-request: StructureDefinition.snapshot.element[4].binding.extension[0]: The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.0 is deprecated with the note: 'Use additionalBinding extension or element instead'
+INFORMATION: StructureDefinition/labbook-analysis-request: StructureDefinition.snapshot.element[4].binding.extension[0]: The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.1 is deprecated with the note: 'Use additionalBinding extension or element instead'
 INFORMATION: Resource: The resource StructureDefinition/labbook-analysis-request could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 INFORMATION: StructureDefinition.where(url = 'http://fhir.labbook-connect/ig/StructureDefinition/labbook-analysis-request'): The Implementation Guide contains no explicitly linked examples for this profile
 

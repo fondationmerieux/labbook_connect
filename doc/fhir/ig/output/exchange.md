@@ -12,7 +12,7 @@ This page describes one exchange, the creation of a record from an outside reque
 One transaction Bundle, in a single call.
 
 ```
-POST http://<address of LabBook Connect>/fhir
+POST http://<address of LabBook Connect>/connect/fhir
 Content-Type: application/fhir+json
 
 ```
@@ -70,7 +70,7 @@ The analysis leaves the record, the bill of the record is corrected, and the rec
 The calling system asks for the record requests whose state moved since its last call.
 
 ```
-GET http://<address of LabBook Connect>/fhir/Task?_lastUpdated=gt2026-11-10T08:00:00Z
+GET http://<address of LabBook Connect>/connect/fhir/Task?_lastUpdated=gt2026-11-10T08:00:00Z
 
 ```
 
@@ -90,7 +90,7 @@ A Task in that state names its reports in `output`, one per requested analysis.
 ### Reading the results
 
 ```
-GET http://<address of LabBook Connect>/fhir/DiagnosticReport?_id=<the id read in the Task>
+GET http://<address of LabBook Connect>/connect/fhir/DiagnosticReport?_id=<the id read in the Task>
     &_include=DiagnosticReport:result
     &_include=DiagnosticReport:subject
 
@@ -105,7 +105,7 @@ Each result carries the reference range of the laboratory and the interpretation
 The calling system knows a requested analysis by the reference it gave when it asked for it, and can come back to that reference to learn the number the laboratory gave to the request.
 
 ```
-GET http://<address of LabBook Connect>/fhir/ServiceRequest/<the reference you gave>
+GET http://<address of LabBook Connect>/connect/fhir/ServiceRequest/<the reference you gave>
 
 ```
 

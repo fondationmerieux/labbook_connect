@@ -11,7 +11,7 @@
   <name value="LabBookConnectIG"/>
   <title value="LabBook Connect, FHIR Implementation Guide"/>
   <status value="draft"/>
-  <date value="2026-11-26T13:37:21+00:00"/>
+  <date value="2026-12-01T07:54:15+00:00"/>
   <publisher value="Fondation Merieux"/>
   <description value="How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect."/>
   <packageId value="labbook.connect.ig"/>
@@ -31,7 +31,7 @@
     </extension>
     <uri value="http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions"/>
     <packageId value="hl7.fhir.uv.extensions.r4"/>
-    <version value="5.4.0"/>
+    <version value="5.4.1"/>
   </dependsOn>
   <definition>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency">
