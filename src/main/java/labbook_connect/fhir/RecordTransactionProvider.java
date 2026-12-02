@@ -106,7 +106,8 @@ public class RecordTransactionProvider {
 				/**
 				 * Only a living request becomes an analysis. A cancelled one comes back with
 				 * another status, and OpenMRS sends unknown where the standard asks for revoked.
-				 * Cancelling the record of a request already created is the next step.
+				 * It is cancelled in LabBook, which drops the record itself
+				 * when its last analysis leaves.
 				 */
 				if (found.getStatus() == ServiceRequest.ServiceRequestStatus.ACTIVE) {
 					requests.add(found);

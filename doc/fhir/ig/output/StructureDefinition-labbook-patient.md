@@ -1,4 +1,4 @@
-# LabBook patient - LabBook Connect, FHIR Implementation Guide v0.1.0
+# LabBook patient - LabBook Connect, FHIR Implementation Guide v1.0.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://fhir.labbook-connect/ig/StructureDefinition/labbook-patient | *Version*:0.1.0 |
-| Draft as of 2026-12-01 | *Computable Name*:LabBookPatient |
+| *Official URL*:http://fhir.labbook-connect/ig/StructureDefinition/labbook-patient | *Version*:1.0.0 |
+| Active as of 2026-12-02 | *Computable Name*:LabBookPatient |
 
  
 Patient as the FHIR facade of LabBook Connect publishes it, built from the LabBook external API. 
@@ -37,11 +37,11 @@ Other representations of profile: [CSV](StructureDefinition-labbook-patient.csv)
   "resourceType" : "StructureDefinition",
   "id" : "labbook-patient",
   "url" : "http://fhir.labbook-connect/ig/StructureDefinition/labbook-patient",
-  "version" : "0.1.0",
+  "version" : "1.0.0",
   "name" : "LabBookPatient",
   "title" : "LabBook patient",
-  "status" : "draft",
-  "date" : "2026-12-01T07:54:15+00:00",
+  "status" : "active",
+  "date" : "2026-12-02T08:18:24+00:00",
   "publisher" : "Fondation Merieux",
   "description" : "Patient as the FHIR facade of LabBook Connect publishes it, built from the LabBook external API.",
   "fhirVersion" : "4.0.1",

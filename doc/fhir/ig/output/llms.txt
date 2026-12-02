@@ -1,4 +1,4 @@
-# labbook.connect.ig#0.1.0: LabBook Connect, FHIR Implementation Guide
+# labbook.connect.ig#1.0.0: LabBook Connect, FHIR Implementation Guide
 
 ## Pages
 

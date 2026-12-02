@@ -13,11 +13,11 @@
      fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ImplementationGuide labbook.connect.ig</b></p><a name=\"labbook.connect.ig\"> </a><a name=\"hclabbook.connect.ig\"> </a><h2>LabBookConnectIG</h2><p>The official URL for this implementation guide is: </p><pre>http://fhir.labbook-connect/ig/ImplementationGuide/labbook.connect.ig</pre><div><p>How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect.</p>\n</div></div>"
   ] ;
   fhir:ImplementationGuide.url [ fhir:value "http://fhir.labbook-connect/ig/ImplementationGuide/labbook.connect.ig"] ;
-  fhir:ImplementationGuide.version [ fhir:value "0.1.0"] ;
+  fhir:ImplementationGuide.version [ fhir:value "1.0.0"] ;
   fhir:ImplementationGuide.name [ fhir:value "LabBookConnectIG"] ;
   fhir:ImplementationGuide.title [ fhir:value "LabBook Connect, FHIR Implementation Guide"] ;
-  fhir:ImplementationGuide.status [ fhir:value "draft"] ;
-  fhir:ImplementationGuide.date [ fhir:value "2026-12-01T07:54:15+00:00"^^xsd:dateTime] ;
+  fhir:ImplementationGuide.status [ fhir:value "active"] ;
+  fhir:ImplementationGuide.date [ fhir:value "2026-12-02T08:18:24+00:00"^^xsd:dateTime] ;
   fhir:ImplementationGuide.publisher [ fhir:value "Fondation Merieux"] ;
   fhir:ImplementationGuide.description [ fhir:value "How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect."] ;
   fhir:ImplementationGuide.packageId [ fhir:value "labbook.connect.ig"] ;
@@ -81,7 +81,7 @@
        ], [
          fhir:index 1 ;
          fhir:Extension.url [ fhir:value "value" ] ;
-         fhir:Extension.valueString [ fhir:value "ci-build" ]
+         fhir:Extension.valueString [ fhir:value "release" ]
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [

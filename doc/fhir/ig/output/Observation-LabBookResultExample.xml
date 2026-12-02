@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Observation xmlns="http://hl7.org/fhir">
+  <id value="LabBookResultExample"/>
+  <meta>
+    <profile value="http://fhir.labbook-connect/ig/StructureDefinition/labbook-result"/>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: Observation LabBookResultExample</b></p><a name="LabBookResultExample"> </a><a name="hcLabBookResultExample"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-labbook-result.html">Result</a></p></div><p><b>status</b>: Final</p><p><b>code</b>: <span title="Codes:{http://loinc.org 1798-8}, {urn:labbook:variable-code 67}">Amylase</span></p><p><b>subject</b>: <a href="Patient-LabBookPatientExample.html">Florient TEST (official) Male, DoB: 1996-07-22 ( urn:labbook:patient-code#FBCFU)</a></p><p><b>effective</b>: 2026-11-10 16:20:00+0100</p><p><b>value</b>: 69 UI/l</p><p><b>interpretation</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation N}">Normal</span></p><h3>ReferenceRanges</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Low</b></td><td><b>High</b></td></tr><tr><td style="display: none">*</td><td>18 UI/l</td><td>102 UI/l</td></tr></table></div>
+  </text>
+  <status value="final"/>
+  <code>
+    <coding>
+      <system value="http://loinc.org"/>
+      <code value="1798-8"/>
+    </coding>
+    <coding>
+      <system value="urn:labbook:variable-code"/>
+      <code value="67"/>
+    </coding>
+    <text value="Amylase"/>
+  </code>
+  <subject>
+    <reference value="Patient/LabBookPatientExample"/>
+  </subject>
+  <effectiveDateTime value="2026-11-10T16:20:00+01:00"/>
+  <valueQuantity>
+    <value value="69"/>
+    <unit value="UI/l"/>
+  </valueQuantity>
+  <interpretation>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"/>
+      <code value="N"/>
+    </coding>
+  </interpretation>
+  <referenceRange>
+    <low>
+      <value value="18"/>
+      <unit value="UI/l"/>
+    </low>
+    <high>
+      <value value="102"/>
+      <unit value="UI/l"/>
+    </high>
+  </referenceRange>
+</Observation>

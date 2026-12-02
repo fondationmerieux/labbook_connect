@@ -1,4 +1,4 @@
-# Patient, as the facade publishes it - LabBook Connect, FHIR Implementation Guide v0.1.0
+# Patient, as the facade publishes it - LabBook Connect, FHIR Implementation Guide v1.0.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

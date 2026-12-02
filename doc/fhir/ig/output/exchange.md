@@ -1,4 +1,4 @@
-# The exchange - LabBook Connect, FHIR Implementation Guide v0.1.0
+# The exchange - LabBook Connect, FHIR Implementation Guide v1.0.0
 
 * [**Table of Contents**](toc.md)
 * **The exchange**

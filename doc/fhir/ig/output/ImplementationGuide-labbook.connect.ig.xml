@@ -7,11 +7,11 @@
 </div></div>
   </text>
   <url value="http://fhir.labbook-connect/ig/ImplementationGuide/labbook.connect.ig"/>
-  <version value="0.1.0"/>
+  <version value="1.0.0"/>
   <name value="LabBookConnectIG"/>
   <title value="LabBook Connect, FHIR Implementation Guide"/>
-  <status value="draft"/>
-  <date value="2026-12-01T07:54:15+00:00"/>
+  <status value="active"/>
+  <date value="2026-12-02T08:18:24+00:00"/>
   <publisher value="Fondation Merieux"/>
   <description value="How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect."/>
   <packageId value="labbook.connect.ig"/>
@@ -50,7 +50,7 @@
         <valueCode value="releaselabel"/>
       </extension>
       <extension url="value">
-        <valueString value="ci-build"/>
+        <valueString value="release"/>
       </extension>
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">

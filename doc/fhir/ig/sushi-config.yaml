@@ -4,11 +4,11 @@ canonical: http://fhir.labbook-connect/ig
 name: LabBookConnectIG
 title: "LabBook Connect, FHIR Implementation Guide"
 description: "How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect."
-status: draft
-version: 0.1.0
+status: active
+version: 1.0.0
 fhirVersion: 4.0.1
 copyrightYear: 2026+
-releaseLabel: ci-build
+releaseLabel: release
 publisher:
   name: Fondation Merieux
 

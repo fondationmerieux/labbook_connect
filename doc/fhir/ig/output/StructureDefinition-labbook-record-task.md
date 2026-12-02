@@ -1,4 +1,4 @@
-# Record request - LabBook Connect, FHIR Implementation Guide v0.1.0
+# Record request - LabBook Connect, FHIR Implementation Guide v1.0.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://fhir.labbook-connect/ig/StructureDefinition/labbook-record-task | *Version*:0.1.0 |
-| Draft as of 2026-12-01 | *Computable Name*:LabBookRecordTask |
+| *Official URL*:http://fhir.labbook-connect/ig/StructureDefinition/labbook-record-task | *Version*:1.0.0 |
+| Active as of 2026-12-02 | *Computable Name*:LabBookRecordTask |
 
  
 The work order an outside system sends to ask LabBook for a new record. It carries the reference LabBook keeps to recognise the request, and points to the requested analyses. 
@@ -37,11 +37,11 @@ Other representations of profile: [CSV](StructureDefinition-labbook-record-task.
   "resourceType" : "StructureDefinition",
   "id" : "labbook-record-task",
   "url" : "http://fhir.labbook-connect/ig/StructureDefinition/labbook-record-task",
-  "version" : "0.1.0",
+  "version" : "1.0.0",
   "name" : "LabBookRecordTask",
   "title" : "Record request",
-  "status" : "draft",
-  "date" : "2026-12-01T07:54:15+00:00",
+  "status" : "active",
+  "date" : "2026-12-02T08:18:24+00:00",
   "publisher" : "Fondation Merieux",
   "description" : "The work order an outside system sends to ask LabBook for a new record. It carries the reference LabBook keeps to recognise the request, and points to the requested analyses.",
   "fhirVersion" : "4.0.1",

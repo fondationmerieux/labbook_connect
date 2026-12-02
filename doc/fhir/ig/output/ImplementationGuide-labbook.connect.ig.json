@@ -6,11 +6,11 @@
     "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ImplementationGuide labbook.connect.ig</b></p><a name=\"labbook.connect.ig\"> </a><a name=\"hclabbook.connect.ig\"> </a><h2>LabBookConnectIG</h2><p>The official URL for this implementation guide is: </p><pre>http://fhir.labbook-connect/ig/ImplementationGuide/labbook.connect.ig</pre><div><p>How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect.</p>\n</div></div>"
   },
   "url" : "http://fhir.labbook-connect/ig/ImplementationGuide/labbook.connect.ig",
-  "version" : "0.1.0",
+  "version" : "1.0.0",
   "name" : "LabBookConnectIG",
   "title" : "LabBook Connect, FHIR Implementation Guide",
-  "status" : "draft",
-  "date" : "2026-12-01T07:54:15+00:00",
+  "status" : "active",
+  "date" : "2026-12-02T08:18:24+00:00",
   "publisher" : "Fondation Merieux",
   "description" : "How an outside system exchanges laboratory data with LabBook through the FHIR facade of LabBook Connect.",
   "packageId" : "labbook.connect.ig",
@@ -59,7 +59,7 @@
       },
       {
         "url" : "value",
-        "valueString" : "ci-build"
+        "valueString" : "release"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },

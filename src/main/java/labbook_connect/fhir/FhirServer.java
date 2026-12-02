@@ -42,9 +42,11 @@ public class FhirServer extends RestfulServer {
 		setServerName("LabBook Connect FHIR facade");
 		setServerVersion(App.VERSION);
 
-		/** Who may call, and the mapping of each one, both read once */
+		/** Who may call, read once, and the mapping of each one, which a reload reads again */
 		Callers  callers  = new Callers();
 		Mappings mappings = new Mappings(callers.names());
+
+		App.fhir_mappings = mappings;
 
 		/** One resource provider per FHIR resource, all sharing the same client */
 		PatientResourceProvider patient = new PatientResourceProvider(client);

@@ -270,7 +270,31 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 
 		String issued = "";
 
+		/** Codes already in this report, so the same result does not travel twice */
+		List<String> sent = new ArrayList<>();
+
 		for (JsonObject variable : variables.asJsonArray().getValuesAs(JsonObject.class)) {
+			String varCode = jsonField(variable, "code_var");
+			String code    = vendorCode(anaCode, variable);
+
+			/** A result the calling system does not hold is left out: sent anyway, it refuses
+			 *  it and loses the results it would have taken with it */
+			if (mappings.current().excluded(anaCode, varCode)) {
+				logger.info("Result {} of {} left out, exclude_result names it", varCode,
+						anaCode);
+				continue;
+			}
+
+			/** Two results of one analysis may end on the same code, one of them translated
+			 *  by the mapping. The first one wins, the mapping being declared on purpose */
+			if (sent.contains(code)) {
+				logger.info("Result {} of {} left out, another result already carries that"
+						+ " code", code, anaCode);
+				continue;
+			}
+
+			sent.add(code);
+
 			Observation observation = toObservation(key, variable, patientCode, anaCode);
 
 			results.add(observation);
@@ -292,6 +316,23 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 	}
 
 	/**
+	 * Returns the code one result carries for the calling system.
+	 *
+	 * Same rule as the analysis, the code of the calling system wins, and the one of the
+	 * laboratory travels when the mapping declares none.
+	 *
+	 * @param analysisCode Code of the analysis in the laboratory.
+	 * @param variable Result as the LabBook API gave it.
+	 * @return That code, which may be empty when the laboratory holds none.
+	 */
+	private String vendorCode(String analysisCode, JsonObject variable) {
+		String code = mappings.current().variableCode(analysisCode,
+				jsonField(variable, "code_var"));
+
+		return code.isEmpty() ? jsonField(variable, "loinc") : code;
+	}
+
+	/**
 	 * Builds the result of one variable.
 	 */
 	private Observation toObservation(Key key, JsonObject variable, String patientCode,
@@ -307,14 +348,8 @@ public class DiagnosticReportResourceProvider implements IResourceProvider {
 
 		String varCode = jsonField(variable, "code_var");
 
-		/** Same rule as the analysis, the code of the calling system wins */
-		String loinc = mappings.current().variableCode(analysisCode, varCode);
-
-		if (loinc.isEmpty()) {
-			loinc = jsonField(variable, "loinc");
-		}
-
-		observation.setCode(concept(loinc, varCode, jsonField(variable, "label"), SYSTEM_VARIABLE_CODE));
+		observation.setCode(concept(vendorCode(analysisCode, variable), varCode,
+				jsonField(variable, "label"), SYSTEM_VARIABLE_CODE));
 
 		String value = jsonField(variable, "value");
 		String unit  = jsonField(variable, "unit");

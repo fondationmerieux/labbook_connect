@@ -1,4 +1,4 @@
-# Requested analysis - LabBook Connect, FHIR Implementation Guide v0.1.0
+# Requested analysis - LabBook Connect, FHIR Implementation Guide v1.0.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://fhir.labbook-connect/ig/StructureDefinition/labbook-analysis-request | *Version*:0.1.0 |
-| Draft as of 2026-12-01 | *Computable Name*:LabBookAnalysisRequest |
+| *Official URL*:http://fhir.labbook-connect/ig/StructureDefinition/labbook-analysis-request | *Version*:1.0.0 |
+| Active as of 2026-12-02 | *Computable Name*:LabBookAnalysisRequest |
 
  
 One requested analysis. The laboratory recognises it by its LOINC code, so that code has to be there. 
@@ -37,11 +37,11 @@ Other representations of profile: [CSV](StructureDefinition-labbook-analysis-req
   "resourceType" : "StructureDefinition",
   "id" : "labbook-analysis-request",
   "url" : "http://fhir.labbook-connect/ig/StructureDefinition/labbook-analysis-request",
-  "version" : "0.1.0",
+  "version" : "1.0.0",
   "name" : "LabBookAnalysisRequest",
   "title" : "Requested analysis",
-  "status" : "draft",
-  "date" : "2026-12-01T07:54:15+00:00",
+  "status" : "active",
+  "date" : "2026-12-02T08:18:24+00:00",
   "publisher" : "Fondation Merieux",
   "description" : "One requested analysis. The laboratory recognises it by its LOINC code, so that code has to be there.",
   "fhirVersion" : "4.0.1",

@@ -25,6 +25,7 @@ publish:
 # the banner itself keeps the version and the build date.
 trim:
 	sed -i "s| See the <a href='[^']*'>Directory of published versions</a>||" output/*.html
+	sed -i "s|Local Development build (v\\([^)]*\\))|Release \\1|" output/*.html
 
 clean:
 	rm -rf fsh-generated output temp template input-cache

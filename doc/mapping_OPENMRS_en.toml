@@ -1,0 +1,746 @@
+# The laboratory of this file has its reference data in English.
+# Three versions of this file are shipped, one per language of the reference data.
+# Keep the one that matches db_language and rename it mapping_OPENMRS.toml
+#
+# What to do
+# ----------
+# This file tells Connect how the laboratory codes differ from those of one other software.
+# Copy it to /storage/resource/connect/ and name it after that software, as connect.toml
+# names it in external.system_name. Example: mapping_OPENMRS.toml
+#
+# Without this file, nothing is translated. The laboratory sends its own codes, its own units,
+# and the text of its values.
+#
+# Write only what differs. If a test has the same LOINC code on both sides, gives a number,
+# and uses the same unit, do not write it here.
+#
+# Results that software does not hold
+# -----------------------------------
+# A laboratory fills every result of an analysis, and the other software holds only some of
+# them. Sent a result it does not know, it refuses it, and the results it would have taken are
+# lost with it. So the ones it does not hold are named in exclude_result, on the ivd_test of
+# their analysis. The blocks below are filled for the dictionary OpenMRS ships with, so a
+# laboratory that keeps our reference data has nothing to write.
+#
+# The three kinds of lines
+# -----------------------
+# [[ivd_test]] is one test.
+#   vendor_test_code   its code in the other software
+#   lis_test_code      its code here
+#   exclude_result     results of this test that software does not hold, by their code here.
+#                      They are left out of what we send it. Empty when it holds them all.
+#   It works both ways. A request coming in with their code finds our test.
+#
+# [[ivd_mapping]] is one result of a test.
+#   vendor_result_code its code in the other software
+#   lis_result_code    its code here
+#   lis_test_code      leave empty to use this line for every test, or name one test
+#   vendor_unit        the unit it wants. We write it on the result we send.
+#   lis_unit           our unit. For the reader of this file only.
+#   convert, factor    "mul" or "div" by factor. Use "none" and 0 to send the value as it is.
+#   decimals           how many decimals it keeps. Leave empty to send the value as it is.
+#                      Software holding a result as a whole number refuses a decimal.
+#
+# [[ivd_mapping.value]] is one value of a result that is not a number.
+#   lis_value          the word we write, such as Positif
+#   vendor_value       its identifier in the other software
+#   A value you do not write here is sent as text. Software that wants an identifier refuses it.
+#
+# Where the identifiers come from
+# -------------------------------
+# Those below come from an OpenMRS default dictionary. Its screens do not show them. Read one
+# in the address bar of the concept page, or ask the team that keeps the dictionary.
+
+[livd_publication]
+publisher              = "AEGLE (local mapping)"
+document_identifier    = "openmrs"
+publication_version_id = "1.0"
+publication_date       = "2026-11-25"
+
+[equipment]
+manufacturer = "OpenMRS"
+model        = "Reference Application"
+
+# =============================================================================
+# Tests
+# =============================================================================
+# The fourteen tests already in service need nothing here. Their LOINC code is the same
+# on both sides.
+#
+# A test the laboratory holds twice is left out. The one that carries the LOINC code is the
+# one the exchange uses. Writing the other would send the same result under two codes.
+
+# Stool exam. OpenMRS holds 3 of its 18 results, the others are left out.
+[[ivd_test]]
+name             = "stool exam"
+vendor_test_code = "10704-5"
+lis_test_code    = "L1453"
+exclude_result   = [
+  "29636-8",
+  "33668-5",
+  "13655-6",
+  "6470-9",
+  "20781-1",
+  "87995-7",
+  "108163-7",
+  "11029-6",
+  "87928-8",
+  "38897-5",
+  "11102-1",
+  "14125-9",
+  "32819-5",
+  "6371-9",
+  "29905-7",
+  "91676-7",
+]
+
+# Haematocrit. We hold it under our own code only. Our L0007 is another test, the
+# haematocrit of a fluid, so this one is not a duplicate.
+[[ivd_test]]
+name             = "haematocrit"
+vendor_test_code = "20570-8"
+lis_test_code    = "B128"
+exclude_result   = []
+
+# Hepatitis B surface antigen. It codes the test 63557-3, which our L1180 carries on a result
+# variable and not on the analysis, coded 95149-1.
+[[ivd_test]]
+name             = "hepatitis B surface antigen"
+vendor_test_code = "63557-3"
+lis_test_code    = "L1180"
+exclude_result   = [
+  "7905-3",      # the second Recherche Ag HBs
+  "63557-3",     # Ag HBs, a number where OpenMRS holds a choice
+  "95234-1",     # Interprétation
+]
+
+# OpenMRS holds 1 of its 2 results.
+[[ivd_test]]
+name             = "L0006"
+vendor_test_code = "30341-2"
+lis_test_code    = "L0006"
+exclude_result   = [
+  "18184-2",
+]
+
+# OpenMRS holds 1 of its 13 results.
+[[ivd_test]]
+name             = "L0011"
+vendor_test_code = "43113-0"
+lis_test_code    = "L0011"
+exclude_result   = [
+  "20572-4",
+  "51196-4",
+  "4549-2",
+  "4552-6",
+  "32682-7",
+  "32683-5",
+  "32681-9",
+  "4569-0",
+  "4573-2",
+  "4587-2",
+  "32017-6",
+  "49316-3",
+]
+
+# OpenMRS holds 1 of its 4 results.
+[[ivd_test]]
+name             = "L0074"
+vendor_test_code = "34530-6"
+lis_test_code    = "L0074"
+exclude_result   = [
+  "883-9",
+  "10331-7",
+  "93950-4",
+]
+
+# OpenMRS holds 1 of its 2 results.
+[[ivd_test]]
+name             = "L0141"
+vendor_test_code = "1963-8"
+lis_test_code    = "L0141"
+exclude_result   = [
+  "1959-6",
+]
+
+# OpenMRS holds 1 of its 2 results.
+[[ivd_test]]
+name             = "L0199"
+vendor_test_code = "1742-6"
+lis_test_code    = "L0199"
+exclude_result   = [
+  "1743-4",
+]
+
+# OpenMRS holds 1 of its 2 results.
+[[ivd_test]]
+name             = "L0227"
+vendor_test_code = "2276-4"
+lis_test_code    = "L0227"
+exclude_result   = [
+  "14724-9",
+]
+
+# OpenMRS holds 5 of its 16 results.
+[[ivd_test]]
+name             = "L0303"
+vendor_test_code = "24357-6"
+lis_test_code    = "L0303"
+exclude_result   = [
+  "32167-9",
+  "5803-2",
+  "25428-4",
+  "5792-7",
+  "20454-5",
+  "5804-0",
+  "5797-6",
+  "20505-4",
+  "5818-0",
+  "20405-7",
+  "20408-1",
+]
+
+# OpenMRS holds 1 of its 3 results.
+[[ivd_test]]
+name             = "L0329"
+vendor_test_code = "1754-1"
+lis_test_code    = "L0329"
+exclude_result   = [
+  "3167-4",
+  "32294-1",
+]
+
+# OpenMRS holds 2 of its 3 results.
+[[ivd_test]]
+name             = "L1212"
+vendor_test_code = "94503-0"
+lis_test_code    = "L1212"
+exclude_result   = [
+  "94768-9",
+]
+
+# OpenMRS holds 1 of its 3 results.
+[[ivd_test]]
+name             = "L1353"
+vendor_test_code = "60260-7"
+lis_test_code    = "L1353"
+exclude_result   = [
+  "108222-1",
+  "108223-9",
+]
+
+# OpenMRS holds 1 of its 3 results.
+[[ivd_test]]
+name             = "L1422"
+vendor_test_code = "70569-9"
+lis_test_code    = "L1422"
+exclude_result   = [
+  "76772-3",
+  "1214179",
+]
+
+# =============================================================================
+# Results, their units and their values
+# =============================================================================
+
+# Lipase. It holds this result as a whole number and refuses a decimal.
+[[ivd_mapping]]
+vendor_result_code = "3040-3"
+lis_result_code    = "3040-3"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = "[IU]/L"
+convert            = "none"
+factor             = 0
+decimals           = 0
+
+# Amylase. It holds this result as a whole number and refuses a decimal.
+[[ivd_mapping]]
+vendor_result_code = "1798-8"
+lis_result_code    = "1798-8"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = "[IU]/L"
+convert            = "none"
+factor             = 0
+decimals           = 0
+
+# Phosphatases alcalines. It holds this result as a whole number and refuses a decimal.
+[[ivd_mapping]]
+vendor_result_code = "6768-6"
+lis_result_code    = "6768-6"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = "[IU]/L"
+convert            = "none"
+factor             = 0
+decimals           = 0
+
+# LDH. It holds this result as a whole number and refuses a decimal.
+[[ivd_mapping]]
+vendor_result_code = "2532-0"
+lis_result_code    = "2532-0"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = "[IU]/L"
+convert            = "none"
+factor             = 0
+decimals           = 0
+
+# CK. It holds this result as a whole number and refuses a decimal.
+[[ivd_mapping]]
+vendor_result_code = "2157-6"
+lis_result_code    = "2157-6"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = "[IU]/L"
+convert            = "none"
+factor             = 0
+decimals           = 0
+# Haematocrit. Our result carries a number of our own, not a LOINC code, so lis_test_code
+# is filled: that number means nothing outside its test.
+[[ivd_mapping]]
+vendor_result_code = "20570-8"
+lis_result_code    = "149"
+lis_test_code      = "B128"
+vendor_unit        = "%"
+lis_unit           = "%"
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+# Albumin. We use g/L, it uses g/dL. The value is multiplied by 0.1.
+[[ivd_mapping]]
+vendor_result_code = "1751-7"
+lis_result_code    = "1751-7"
+lis_test_code      = ""
+vendor_unit        = "g/dL"
+lis_unit           = "g/L"
+convert            = "mul"
+factor             = 0.1
+decimals           = ""
+
+# Chimie urinaire par bandelettes (L0303)
+[[ivd_mapping]]
+vendor_result_code = "5802-4"
+lis_result_code    = "5802-4"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Positive"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Negative"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Dépistage rapide Coronavirus SARS-CoV-2 (L1212)
+# It lists no answer for this test. Standard values are used.
+[[ivd_mapping]]
+vendor_result_code = "94507-1"
+lis_result_code    = "94507-1"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Positive"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Negative"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Dépistage rapide Coronavirus SARS-CoV-2 (L1212)
+# It lists no answer for this test. Standard values are used.
+[[ivd_mapping]]
+vendor_result_code = "94508-9"
+lis_result_code    = "94508-9"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Positive"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Negative"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Coronavirus SARS-CoV-2 - Antigène (Rhinopharynx) (MDO) (L1214)
+# It lists no answer for this test. Standard values are used.
+[[ivd_mapping]]
+vendor_result_code = "94558-4"
+lis_result_code    = "94558-4"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Positive"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Negative"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Sérologie virus de la Dengue (MDO) (L1220)
+# It lists no answer for this test. Standard values are used.
+[[ivd_mapping]]
+vendor_result_code = "29661-6"
+lis_result_code    = "29661-6"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Positive"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Negative"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Sérologie virus de la Dengue (MDO) (L1220)
+# It lists no answer for this test. Standard values are used.
+[[ivd_mapping]]
+vendor_result_code = "29663-2"
+lis_result_code    = "29663-2"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Positive"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Negative"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Sérologie virus Ebola (MDO) (L1237)
+# It has no value for Indéterminé. Such a result stays text and is refused.
+[[ivd_mapping]]
+vendor_result_code = "71770-2"
+lis_result_code    = "71770-2"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Positive"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Negative"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Détection du génome du virus Ebola par PCR dans un prélèvement (MDO) (L1239)
+[[ivd_mapping]]
+vendor_result_code = "41636-2"
+lis_result_code    = "41636-2"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Detected"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Not detected"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Détection du génome du virus de la fièvre hémorragique Crimée/Congo par PCR dans le sang (MDO) (L1245)
+# It has no value for Indéterminé. Such a result stays text and is refused.
+[[ivd_mapping]]
+vendor_result_code = "88192-0"
+lis_result_code    = "88192-0"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Detected"
+  vendor_value = "163748AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Not detected"
+  vendor_value = "163747AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Helicobacter Pylori antigène (Selles) (L1262)
+# It has no value for Indéterminé. Such a result stays text and is refused.
+[[ivd_mapping]]
+vendor_result_code = "31843-6"
+lis_result_code    = "31843-6"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Positive"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Negative"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Détection génome du virus de la Dengue par PCR dans le sang (MDO) (L1351)
+[[ivd_mapping]]
+vendor_result_code = "7855-0"
+lis_result_code    = "7855-0"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Detected"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Not detected"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Détection génome du virus chikungunya par PCR dans le sang (MDO) (L1353)
+[[ivd_mapping]]
+vendor_result_code = "60260-7"
+lis_result_code    = "60260-7"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Detected"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Not detected"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Détection génome Coronavirus SARS-CoV-2 (Prélèvement respiratoire) (L1358)
+# It lists no answer for this test. Standard values are used.
+[[ivd_mapping]]
+vendor_result_code = "94500-6"
+lis_result_code    = "94500-6"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Detected"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Not detected"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Détection génome de plasmodium par PCR (L1423)
+# It lists no answer for this test. Standard values are used.
+[[ivd_mapping]]
+vendor_result_code = "41447-4"
+lis_result_code    = "41447-4"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Detected"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Not detected"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Recherche d'IST par PCR (L1447)
+# It has no value for Indéterminé. Such a result stays text and is refused.
+[[ivd_mapping]]
+vendor_result_code = "21613-5"
+lis_result_code    = "21613-5"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Detected"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Not detected"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Recherche d'IST par PCR (L1447)
+# It has no value for Indéterminé. Such a result stays text and is refused.
+[[ivd_mapping]]
+vendor_result_code = "24111-7"
+lis_result_code    = "24111-7"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Detected"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Not detected"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Détection génome de chlamydia trachomatis + LGV par PCR (L1448)
+# It has no value for Indéterminé. Such a result stays text and is refused.
+[[ivd_mapping]]
+vendor_result_code = "21613-5"
+lis_result_code    = "21613-5"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Detected"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Not detected"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Hépatite B antigène HBs (L1180). It wants a choice under 63557-3, which we hold on a real
+# number. Our choice of Positive, Negative and Undetermined is the variable coded 5196-1.
+[[ivd_mapping]]
+vendor_result_code = "63557-3"
+lis_result_code    = "5196-1"
+lis_test_code      = ""
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Positive"
+  vendor_value = "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Negative"
+  vendor_value = "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Undetermined"
+  vendor_value = "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# Stool exam (L1453). Only two of our parasites have an answer there, the others travel
+# as text and are refused. The word must be the one the laboratory holds in its list,
+# so check it before trusting this block.
+[[ivd_mapping]]
+vendor_result_code = "10704-5"
+lis_result_code    = "10704-5"
+lis_test_code      = "L1453"
+vendor_unit        = ""
+lis_unit           = ""
+convert            = "none"
+factor             = 0
+decimals           = ""
+
+  [[ivd_mapping.value]]
+  lis_value    = "Ascaris eggs"
+  vendor_value = "137504AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+  [[ivd_mapping.value]]
+  lis_value    = "Entamoeba histolytica cysts"
+  vendor_value = "137329AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"

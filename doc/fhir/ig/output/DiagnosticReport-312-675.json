@@ -1,0 +1,30 @@
+{
+  "resourceType" : "DiagnosticReport",
+  "id" : "312-675",
+  "meta" : {
+    "profile" : ["http://fhir.labbook-connect/ig/StructureDefinition/labbook-report"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: DiagnosticReport 312-675</b></p><a name=\"312-675\"> </a><a name=\"hc312-675\"> </a><div style=\"display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-labbook-report.html\">Report of an analysis</a></p></div><h2><span title=\"Codes:{http://loinc.org 1798-8}, {urn:labbook:analysis-code B049}\">Amylase</span> </h2><table class=\"grid\"><tr><td>Subject</td><td>Florient TEST (official) Male, DoB: 1996-07-22 ( urn:labbook:patient-code#FBCFU)</td></tr><tr><td>Reported</td><td>2026-11-10 16:20:00+0100</td></tr></table><p><b>Report Details</b></p><table class=\"grid\"><tr><td><b>Code</b></td><td><b>Value</b></td><td><b>Reference Range</b></td><td><b>Flags</b></td><td><b>Relevant Time</b></td></tr><tr><td><a href=\"Observation-LabBookResultExample.html\"><span title=\"Codes:{http://loinc.org 1798-8}, {urn:labbook:variable-code 67}\">Amylase</span></a></td><td>69 UI/l</td><td>18 UI/l - 102 UI/l</td><td>Final, <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation N}\">Normal</span></td><td>2026-11-10 16:20:00+0100</td></tr></table></div>"
+  },
+  "status" : "final",
+  "code" : {
+    "coding" : [{
+      "system" : "http://loinc.org",
+      "code" : "1798-8"
+    },
+    {
+      "system" : "urn:labbook:analysis-code",
+      "code" : "B049"
+    }],
+    "text" : "Amylase"
+  },
+  "subject" : {
+    "reference" : "Patient/LabBookPatientExample"
+  },
+  "issued" : "2026-11-10T16:20:00+01:00",
+  "result" : [{
+    "reference" : "Observation/LabBookResultExample"
+  }]
+}

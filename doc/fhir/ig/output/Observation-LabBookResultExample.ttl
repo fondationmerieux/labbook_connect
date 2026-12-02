@@ -1,0 +1,72 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix loinc: <http://loinc.org/rdf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<http://fhir.labbook-connect/ig/Observation/LabBookResultExample> a fhir:Observation ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "LabBookResultExample"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "http://fhir.labbook-connect/ig/StructureDefinition/labbook-result" ;
+       fhir:index 0 ;
+       fhir:link <http://fhir.labbook-connect/ig/StructureDefinition/labbook-result>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Observation LabBookResultExample</b></p><a name=\"LabBookResultExample\"> </a><a name=\"hcLabBookResultExample\"> </a><div style=\"display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-labbook-result.html\">Result</a></p></div><p><b>status</b>: Final</p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 1798-8}, {urn:labbook:variable-code 67}\">Amylase</span></p><p><b>subject</b>: <a href=\"Patient-LabBookPatientExample.html\">Florient TEST (official) Male, DoB: 1996-07-22 ( urn:labbook:patient-code#FBCFU)</a></p><p><b>effective</b>: 2026-11-10 16:20:00+0100</p><p><b>value</b>: 69 UI/l</p><p><b>interpretation</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation N}\">Normal</span></p><h3>ReferenceRanges</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Low</b></td><td><b>High</b></td></tr><tr><td style=\"display: none\">*</td><td>18 UI/l</td><td>102 UI/l</td></tr></table></div>"
+  ] ;
+  fhir:Observation.status [ fhir:value "final"] ;
+  fhir:Observation.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a loinc:1798-8 ;
+       fhir:Coding.system [ fhir:value "http://loinc.org" ] ;
+       fhir:Coding.code [ fhir:value "1798-8" ]
+     ], [
+       fhir:index 1 ;
+       fhir:Coding.system [ fhir:value "urn:labbook:variable-code" ] ;
+       fhir:Coding.code [ fhir:value "67" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Amylase" ]
+  ] ;
+  fhir:Observation.subject [
+     fhir:link <http://fhir.labbook-connect/ig/Patient/LabBookPatientExample> ;
+     fhir:Reference.reference [ fhir:value "Patient/LabBookPatientExample" ]
+  ] ;
+  fhir:Observation.effectiveDateTime [ fhir:value "2026-11-10T16:20:00+01:00"^^xsd:dateTime] ;
+  fhir:Observation.valueQuantity [
+     fhir:Quantity.value [ fhir:value "69"^^xsd:decimal ] ;
+     fhir:Quantity.unit [ fhir:value "UI/l" ]
+  ] ;
+  fhir:Observation.interpretation [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" ] ;
+       fhir:Coding.code [ fhir:value "N" ]
+     ]
+  ] ;
+  fhir:Observation.referenceRange [
+     fhir:index 0 ;
+     fhir:Observation.referenceRange.low [
+       fhir:Quantity.value [ fhir:value "18"^^xsd:decimal ] ;
+       fhir:Quantity.unit [ fhir:value "UI/l" ]
+     ] ;
+     fhir:Observation.referenceRange.high [
+       fhir:Quantity.value [ fhir:value "102"^^xsd:decimal ] ;
+       fhir:Quantity.unit [ fhir:value "UI/l" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://fhir.labbook-connect/ig/Observation/LabBookResultExample.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

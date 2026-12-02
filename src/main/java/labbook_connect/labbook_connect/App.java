@@ -25,6 +25,7 @@ import com.moandjiezana.toml.Toml;
 import ch.qos.logback.classic.Level;
 import labbook_connect.fhir.FhirServer;
 import labbook_connect.fhir.LabBookClient;
+import labbook_connect.fhir.Mappings;
 import plugin.Analyzer;
 
 /**
@@ -55,6 +56,8 @@ public class App {
 	public static List<Analyzer> analyzers_loaded = new ArrayList<Analyzer>();
 	/** Client of the LabBook API used by the FHIR facade, settings read at startup. */
 	public static LabBookClient labbook_client = new LabBookClient();
+	/** Mapping of every caller the facade answers, kept so that a reload reaches it. */
+	public static Mappings fhir_mappings = null;
 	
 	/**
 	 * Default constructor.

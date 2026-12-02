@@ -3,7 +3,7 @@ LabBookConnectIG : Validation Results
 
 err = 0, warn = 15, info = 9, broken links = 0
 IG Publisher Version: 3.0.1 Out of date - current version is 3.0.8
-Generated Tue Dec 01 07:55:05 UTC 2026. FHIR version 4.0.1 for labbook.connect.ig#0.1.0 (canonical = http://fhir.labbook-connect/ig)
+Generated Wed Dec 02 08:19:10 UTC 2026. FHIR version 4.0.1 for labbook.connect.ig#1.0.0 (canonical = http://fhir.labbook-connect/ig)
  Build Errors : 0 / 12 / 0
  /ig/fsh-generated/resources/Bundle-RecordRequestExample : 0 / 0 / 7
  /ig/fsh-generated/resources/DiagnosticReport-312-675 : 0 / 1 / 1

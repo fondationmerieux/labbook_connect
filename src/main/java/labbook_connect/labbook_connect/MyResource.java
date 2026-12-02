@@ -114,6 +114,25 @@ public class MyResource {
         return analyzerLoader.loadAnalyzers();
     }
 
+    /**
+     * Makes the FHIR facade read the mapping files again, after one was dropped from LabBook.
+     * Only the mapping is read again, the rest of connect.toml still needs a restart.
+     * @return Number of calling systems whose mapping was read.
+     */
+    @GET
+    @Path("reload_fhir_mapping")
+    @Produces(MediaType.TEXT_PLAIN)
+    public int reload_fhir_mapping() {
+        logger.info("WS reload_fhir_mapping called");
+
+        if (App.fhir_mappings == null) {
+            logger.info("No FHIR facade, no mapping to read");
+            return 0;
+        }
+
+        return App.fhir_mappings.reload();
+    }
+
     /** Lists all available analyzer classes detected by Connect. 
      * @return One analyzer per line.
      * */

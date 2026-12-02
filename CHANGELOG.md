@@ -3,7 +3,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [1.1.2] - 2026-11-30
+## [1.1.2] - 2026-12-02
+### Added
+- Mapping files of the FHIR facade read again without restarting Connect
+- Manuals to put the FHIR exchange in service in doc/fhir, one for the LabBook side, one for OpenMRS
+
 ### Security
 - FHIR facade closed to anyone but the callers declared in connect.toml, Basic authentication
 - Without a declared caller the facade refuses every request
@@ -12,7 +16,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 - Setting external.system_name replaced by one [[caller]] block per calling software
 - One mapping file per caller, named after it
-
+- FHIR facade on /connect/fhir, the former /fhir being gone
+- A result the calling software cannot receive is left out of the report, its [catalog] section
+  listing what it takes, written by doc/fhir/catalog_openmrs.sh
 
 ## [1.1.1] - 2026-11-26
 ### Added
